@@ -15,7 +15,7 @@ export default function Home() {
         ></div>
         
         {/* Vibrant Gradient Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-brand-teal/90 to-brand-navy/80"></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-brand-teal/50 to-brand-navy/70"></div>
         
         <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
           <h1 className="font-serif text-5xl md:text-7xl text-white font-bold mb-6 leading-tight drop-shadow-lg">

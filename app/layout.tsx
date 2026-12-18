@@ -18,8 +18,22 @@ const playfair = Playfair_Display({
 })
 
 export const metadata: Metadata = {
-  title: 'Elite Chauffeur Services',
-  description: 'Luxury transfers, tours, and shuttle services.',
+  title: 'Mozambique Elite Chauffeur | Luxury Transfers & Tours',
+  description:
+    'Luxury transfers, bespoke safaris, and premium chauffeur services across Mozambique. From Maputo to Bazaruto, travel in comfort and style.',
+  keywords: [
+    'chauffeur',
+    'Mozambique',
+    'luxury transfers',
+    'airport transfer',
+    'private tours',
+    'corporate shuttle',
+  ],
+  openGraph: {
+    title: 'Mozambique Elite Chauffeur',
+    description:
+      'Luxury transfers, bespoke safaris, and premium chauffeur services across Mozambique.',
+  },
 }
 
 export default function RootLayout({

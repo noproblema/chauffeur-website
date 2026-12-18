@@ -1,80 +1,80 @@
 # 🇲🇿 Mozambique Elite Chauffeur Services
 
-A modern, high-performance website for a premium chauffeur and tourism service based in Mozambique. Built with **Next.js 14**, **TypeScript**, and **Tailwind CSS v4**, this platform offers seamless booking for airport transfers, luxury tours, and corporate shuttles.
+A modern, high-performance website for a premium chauffeur and tourism service based in Mozambique. Built with **Next.js 16**, **TypeScript**, **React 19**, and **Tailwind CSS v4**.
 
 ## 🌟 Features
 
--   **Tropical Luxury Design:** A custom color palette inspired by the Indian Ocean and Mozambican sunsets.
--   **Responsive Booking Engine:** A multi-service widget supporting fixed routes, hourly rentals, and group shuttles.
--   **Mobile-First Navigation:** Fully responsive navbar with an intuitive mobile menu.
--   **Performance Optimized:** Leveraging Next.js App Router and server-side rendering for fast load times.
--   **Type-Safe Codebase:** Built entirely with TypeScript for robustness and maintainability.
+- **Tropical Luxury Design:** A custom color palette inspired by the Indian Ocean and Mozambican sunsets.
+- **Responsive Booking Widget:** A multi-service form for fixed routes, hourly rentals, tours, and group shuttles.
+- **Mobile-First Navigation:** Fully responsive navbar with an intuitive mobile menu.
+- **Performance Optimized:** Leveraging Next.js App Router and static generation for fast load times.
+- **Type-Safe Codebase:** Built entirely with TypeScript.
 
 ## 🛠️ Tech Stack
 
--   **Framework:** [Next.js 14](https://nextjs.org/) (App Router)
--   **Styling:** [Tailwind CSS v4](https://tailwindcss.com/) (CSS-first configuration)
--   **Language:** [TypeScript](https://www.typescriptlang.org/)
--   **Icons:** [Lucide React](https://lucide.dev/)
--   **Fonts:** Google Fonts (Inter & Playfair Display via `next/font`)
+- **Framework:** [Next.js 16](https://nextjs.org/) (App Router)
+- **Styling:** [Tailwind CSS v4](https://tailwindcss.com/) (CSS-first configuration)
+- **Language:** [TypeScript](https://www.typescriptlang.org/)
+- **Icons:** [Lucide React](https://lucide.dev/)
+- **Fonts:** Google Fonts (Inter & Playfair Display via `next/font`)
 
 ## 🎨 Design Palette
 
 The design reflects the beauty of Mozambique:
--   **Turquoise Teal:** `#0D9488` (Indian Ocean waters)
--   **Sunset Gold:** `#EAB308` (Premium service & warmth)
--   **Deep Ocean Navy:** `#1e293b` (Professionalism & readability)
--   **Warm Sand:** `#E6DCC3` (Coastal beaches)
+- **Turquoise Teal:** `#0D9488` (Indian Ocean waters)
+- **Sunset Gold:** `#EAB308` (Premium service & warmth)
+- **Deep Ocean Navy:** `#1e293b` (Professionalism & readability)
+- **Warm Sand:** `#E6DCC3` (Coastal beaches)
 
 ## 🚀 Getting Started
 
 ### Prerequisites
 
--   Node.js 18.17 or later
--   npm, yarn, pnpm, or bun
+- Node.js 18.17 or later
+- pnpm, npm, yarn, or bun
 
 ### Installation
 
-1.  Clone the repository:
-    ```bash
-    git clone https://github.com/your-username/mozambique-elite-chauffeur.git
-    cd mozambique-elite-chauffeur
-    ```
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/your-username/mozambique-elite-chauffeur.git
+   cd mozambique-elite-chauffeur
+   ```
 
-2.  Install dependencies:
-    ```bash
-    npm install
-    ```
+2. Install dependencies:
+   ```bash
+   pnpm install
+   ```
 
-3.  Add a hero image named `hero-car.jpg` or `mozambique-coast.jpg` to the `public/` folder.
+3. Ensure `public/mozambique-coast.jpg` and `public/hero-car.jpg` are present.
 
-4.  Run the development server:
-    ```bash
-    npm run dev
-    ```
+4. Run the development server:
+   ```bash
+   pnpm dev
+   ```
 
-5.  Open [http://localhost:3000](http://localhost:3000) in your browser.
+5. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ## 📁 Project Structure
 
 ```text
-src/
-├── app/
-│   ├── layout.tsx       # Root layout with fonts and metadata
-│   ├── page.tsx         # Homepage entry point
-│   └── globals.css      # Tailwind v4 theme configuration
-├── components/
-│   ├── Navbar.tsx       # Sticky navigation with mobile menu
-│   ├── Footer.tsx       # Site footer with contact info
-│   ├── BookingWidget.tsx # Multi-service booking form
-│   └── ServiceCard.tsx  # Reusable card for service offerings
-└── types/
-    └── index.ts         # Shared TypeScript interfaces
+app/
+├── layout.tsx       # Root layout with fonts and metadata
+├── page.tsx         # Homepage entry point
+└── globals.css      # Tailwind v4 theme configuration
+components/
+├── Navbar.tsx       # Sticky navigation with mobile menu
+├── Footer.tsx       # Site footer with contact info
+├── BookingWidget.tsx # Multi-service booking form
+└── ServiceCard.tsx  # Reusable card for service offerings
+public/
+├── mozambique-coast.jpg
+└── hero-car.jpg
 ```
 
 ## 📝 Customization
 
-To change the brand colors, edit the `@theme` block in `src/app/globals.css`:
+To change the brand colors, edit the `@theme` block in `app/globals.css`:
 
 ```css
 @theme {
