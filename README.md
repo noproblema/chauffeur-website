@@ -55,6 +55,20 @@ The design reflects the beauty of Mozambique:
 
 5. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
+## 📧 Booking Form Setup
+
+Booking submissions are sent via [Formspree](https://formspree.io).
+
+1. Create a new form at https://formspree.io.
+2. Copy your form endpoint (e.g., `https://formspree.io/f/YOUR_FORM_ID`).
+3. Create `.env.local` in the project root and add:
+   ```bash
+   FORMSPREE_ENDPOINT=https://formspree.io/f/YOUR_FORM_ID
+   ```
+4. Restart the development server.
+
+See `.env.local.example` for the required environment variable format.
+
 ## 📁 Project Structure
 
 ```text
