@@ -57,11 +57,12 @@ const Navbar: React.FC = () => {
                 </Link>
               ))}
               
-              <button 
+              <Link
+                href="/book"
                 className="bg-brand-teal text-white px-6 py-2.5 rounded-full font-bold hover:bg-teal-700 transition-all shadow-lg shadow-teal-500/20 text-sm"
               >
                 Book Now
-              </button>
+              </Link>
             </div>
           </div>
 
@@ -98,12 +99,13 @@ const Navbar: React.FC = () => {
             ))}
             
             <div className="pt-4 mt-4 border-t border-gray-100">
-              <button 
-                className="w-full bg-brand-teal text-white px-4 py-3 rounded-lg font-bold hover:bg-teal-700 transition-colors shadow-md"
+              <Link
+                href="/book"
+                className="block text-center w-full bg-brand-teal text-white px-4 py-3 rounded-lg font-bold hover:bg-teal-700 transition-colors shadow-md"
                 onClick={() => setIsOpen(false)}
               >
                 Book Your Ride
-              </button>
+              </Link>
             </div>
           </div>
         </div>

@@ -29,7 +29,7 @@ const Footer: React.FC = () => {
           <div className="col-span-1">
             <h4 className="font-serif text-2xl text-brand-gold mb-6">NO FOOD FOR LAZY MAN</h4>
             <p className="text-gray-300 text-sm leading-relaxed">
-              Setting the standard in luxury ground transportation across Mozambique.
+              Setting the standard in reliable ground transportation across Mozambique.
               From Maputo to the Bazaruto Archipelago, we provide punctual and premium travel experiences.
             </p>
           </div>

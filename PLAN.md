@@ -13,7 +13,7 @@ Create the following files under `app/`:
 | Route | File | Purpose |
 |-------|------|---------|
 | `/fleet` | `app/fleet/page.tsx` | Showcase vehicles (Sedan, SUV, Van, Coach) with images and capacities. |
-| `/services` | `app/services/page.tsx` | Overview of all services: airport transfers, luxury tours, safari/adventure, group shuttles, hourly charter. |
+| `/services` | `app/services/page.tsx` | Overview of all services: airport transfers, reliable tours, safari/adventure, group shuttles, hourly charter. |
 | `/services/transfers` | `app/services/transfers/page.tsx` | Dedicated landing page for airport transfers. |
 | `/services/tours` | `app/services/tours/page.tsx` | Dedicated landing page for tourist tours. |
 | `/services/shuttles` | `app/services/shuttles/page.tsx` | Dedicated landing page for event/corporate shuttles. |

@@ -18,13 +18,13 @@ const playfair = Playfair_Display({
 })
 
 export const metadata: Metadata = {
-  title: 'No Food for Lazy Man | Luxury Transfers & Tours',
+  title: 'No Food for Lazy Man | Reliable Transfers & Tours',
   description:
-    'Luxury transfers, bespoke safaris, and premium chauffeur services across Mozambique. From Maputo to Bazaruto, travel in comfort and style.',
+    'Reliable transfers, bespoke safaris, and premium chauffeur services across Mozambique. From Maputo to Bazaruto, travel in comfort and style.',
   keywords: [
     'chauffeur',
     'Mozambique',
-    'luxury transfers',
+    'reliable transfers',
     'airport transfer',
     'private tours',
     'corporate shuttle',
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'No Food for Lazy Man',
     description:
-      'Luxury transfers, bespoke safaris, and premium chauffeur services across Mozambique.',
+      'Reliable transfers, bespoke safaris, and premium chauffeur services across Mozambique.',
   },
 }
 

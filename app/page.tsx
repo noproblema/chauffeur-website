@@ -29,7 +29,7 @@ export default function Home() {
             />
           </div>
           <p className="text-xl text-brand-sand mb-10 font-light max-w-2xl mx-auto">
-            From the streets of Maputo to the beaches of Bazaruto. Experience premium transfers, bespoke safaris, and luxury tours.
+            From the streets of Maputo to the beaches of Bazaruto. Experience premium transfers, bespoke safaris, and reliable tours.
           </p>
         </div>
       </section>
@@ -47,25 +47,29 @@ export default function Home() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          <ServiceCard 
-            title="Airport Transfers" 
+          <ServiceCard
+            title="Airport Transfers"
             description="Seamless pickups from Maputo, Vilankulu, and Pemba airports."
             icon={<Plane size={24} className="text-brand-teal" />}
+            href="/services/transfers"
           />
-          <ServiceCard 
-            title="Luxury Tours" 
+          <ServiceCard
+            title="Reliable Tours"
             description="Private guided tours to historical sites and natural wonders."
             icon={<Map size={24} className="text-brand-teal" />}
+            href="/services/tours"
           />
-          <ServiceCard 
-            title="Safari & Adventure" 
+          <ServiceCard
+            title="Safari & Adventure"
             description="Comfortable 4x4 transport for your bush and beach adventures."
             icon={<Sun size={24} className="text-brand-teal" />}
+            href="/services/tours"
           />
-          <ServiceCard 
-            title="Shuttle Services" 
+          <ServiceCard
+            title="Shuttle Services"
             description="Reliable group logistics for corporate events, weddings, and large-scale conferences."
             icon={<Users size={24} className="text-brand-teal" />}
+            href="/services/shuttles"
           />
         </div>
       </section>

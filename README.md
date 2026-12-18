@@ -4,7 +4,7 @@ A modern, high-performance website for a premium chauffeur and tourism service b
 
 ## 🌟 Features
 
-- **Tropical Luxury Design:** A custom color palette inspired by the Indian Ocean and Mozambican sunsets.
+- **Tropical Reliable Design:** A custom color palette inspired by the Indian Ocean and Mozambican sunsets.
 - **Responsive Booking Widget:** A multi-service form for fixed routes, hourly rentals, tours, and group shuttles.
 - **Mobile-First Navigation:** Fully responsive navbar with an intuitive mobile menu.
 - **Performance Optimized:** Leveraging Next.js App Router and static generation for fast load times.
