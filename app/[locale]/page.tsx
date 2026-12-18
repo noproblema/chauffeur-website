@@ -1,23 +1,24 @@
-// app/page.tsx
-// Created by Qwen 3.7 November 14, 2026
 import Image from 'next/image';
+import { getTranslations } from 'next-intl/server';
 import BookingWidget from '@/components/BookingWidget';
 import ServiceCard from '@/components/ServiceCard';
 import { Plane, Map, Sun, Users } from 'lucide-react';
 
-export default function Home() {
+export default async function Home() {
+  const t = await getTranslations();
+
   return (
     <>
       {/* Hero Section with Tropical Gradient */}
       <section className="relative h-[85vh] flex items-center justify-center overflow-hidden">
         {/* Background Image */}
-        <div 
+        <div
           className="absolute inset-0 bg-[url('/mozambique-coast.jpg')] bg-cover bg-center"
         ></div>
-        
+
         {/* Vibrant Gradient Overlay */}
         <div className="absolute inset-0 bg-gradient-to-r from-brand-green/50 to-brand-navy/70"></div>
-        
+
         <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
           <div className="relative w-full max-w-2xl aspect-[4/1] mx-auto mb-6">
             <Image
@@ -29,7 +30,7 @@ export default function Home() {
             />
           </div>
           <p className="text-xl text-brand-sand mb-10 font-light max-w-2xl mx-auto">
-            From the streets of Maputo to the beaches of Bazaruto. Experience premium transfers, bespoke safaris, and reliable tours.
+            {t('hero.subtitle')}
           </p>
         </div>
       </section>
@@ -42,32 +43,32 @@ export default function Home() {
       {/* Services Grid */}
       <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="font-serif text-4xl font-bold text-brand-navy mb-4">Experiências Memoráveis</h2>
-          <p className="text-brand-green/80 max-w-2xl mx-auto">Reliable transport from the Indian Ocean coast to the heart of Mozambique.</p>
+          <h2 className="font-serif text-4xl font-bold text-brand-navy mb-4">{t('services.title')}</h2>
+          <p className="text-brand-green/80 max-w-2xl mx-auto">{t('services.subtitle')}</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           <ServiceCard
-            title="Airport Transfers"
-            description="Seamless pickups from Maputo and Inhambane airports."
+            title={t('services.airport.title')}
+            description={t('services.airport.description')}
             icon={<Plane size={24} className="text-brand-green" />}
             href="/services/transfers"
           />
           <ServiceCard
-            title="Reliable Tours"
-            description="Private guided tours to historical sites and natural wonders."
+            title={t('services.tours.title')}
+            description={t('services.tours.description')}
             icon={<Map size={24} className="text-brand-green" />}
             href="/services/tours"
           />
           <ServiceCard
-            title="Safari & Adventure"
-            description="Comfortable 4x4 transport for your bush and beach adventures."
+            title={t('services.safari.title')}
+            description={t('services.safari.description')}
             icon={<Sun size={24} className="text-brand-green" />}
             href="/services/tours"
           />
           <ServiceCard
-            title="Shuttle Services"
-            description="Reliable group logistics for corporate events, weddings, and large-scale conferences."
+            title={t('services.shuttle.title')}
+            description={t('services.shuttle.description')}
             icon={<Users size={24} className="text-brand-green" />}
             href="/services/shuttles"
           />

@@ -1,0 +1,79 @@
+{
+  "metadata": {
+    "title": "No Food for Lazy Man | Reliable Transfers & Tours",
+    "description": "Reliable transfers, bespoke safaris, and premium chauffeur services across Mozambique. From Maputo to Bazaruto, travel in comfort and style."
+  },
+  "nav": {
+    "home": "Home",
+    "fleet": "Our Fleet",
+    "services": "Services",
+    "about": "About Us",
+    "book": "Book a Ride",
+    "bookNow": "Book Now"
+  },
+  "hero": {
+    "subtitle": "From the streets of Maputo to the beaches of Bazaruto. Experience premium transfers, bespoke safaris, and reliable tours."
+  },
+  "services": {
+    "title": "Experiências Memoráveis",
+    "subtitle": "Reliable transport from the Indian Ocean coast to the heart of Mozambique.",
+    "airport": {
+      "title": "Airport Transfers",
+      "description": "Seamless pickups from Maputo and Inhambane airports."
+    },
+    "tours": {
+      "title": "Reliable Tours",
+      "description": "Private guided tours to historical sites and natural wonders."
+    },
+    "safari": {
+      "title": "Safari & Adventure",
+      "description": "Comfortable 4x4 transport for your bush and beach adventures."
+    },
+    "shuttle": {
+      "title": "Shuttle Services",
+      "description": "Reliable group logistics for corporate events, weddings, and large-scale conferences."
+    },
+    "learnMore": "Learn More"
+  },
+  "booking": {
+    "serviceType": "Service Type",
+    "pickup": "Pickup Location",
+    "dropoff": "Drop-off Location",
+    "dateTime": "Date & Time",
+    "passengers": "Passengers",
+    "name": "Full Name",
+    "email": "Email",
+    "phone": "Phone",
+    "notes": "Additional Notes",
+    "notesPlaceholder": "Flight number, special requests, etc.",
+    "submit": "Get Instant Quote",
+    "submitting": "Submitting...",
+    "options": {
+      "transfer": "Fixed Route Transfer",
+      "hourly": "Car with Driver (Hourly)",
+      "tour": "Complete Tourist Tour",
+      "shuttle": "Group Shuttle"
+    },
+    "passengerOptions": {
+      "sedan": "1–3 (Sedan)",
+      "suv": "4–6 (SUV)",
+      "van": "7–14 (Van)",
+      "coach": "15+ (Coach)"
+    },
+    "success": "Thank you! Your booking request has been received and we will contact you shortly to confirm.",
+    "error": "We could not submit your request right now. Please try again or contact us directly."
+  },
+  "footer": {
+    "tagline": "Setting the standard in reliable ground transportation across Mozambique.",
+    "description": "From Maputo to the Bazaruto Archipelago, we provide punctual and premium travel experiences.",
+    "links": "Quick Links",
+    "services": "Services",
+    "contact": "Contact Dispatch",
+    "rights": "All Rights Reserved."
+  },
+  "language": {
+    "english": "English",
+    "portuguese": "Português",
+    "switch": "Switch language"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "metadata": {
+    "title": "No Food for Lazy Man | Transferências e Passeios Confiáveis",
+    "description": "Transferências confiáveis, safaris personalizados e serviços premium de chauffeur em Moçambique. De Maputo a Bazaruto, viaje com conforto e estilo."
+  },
+  "nav": {
+    "home": "Início",
+    "fleet": "A Nossa Frota",
+    "services": "Serviços",
+    "about": "Sobre Nós",
+    "book": "Reserve uma Viagem",
+    "bookNow": "Reserve Agora"
+  },
+  "hero": {
+    "subtitle": "Das ruas de Maputo às praias de Bazaruto. Experimente transferências premium, safaris personalizados e passeios confiáveis."
+  },
+  "services": {
+    "title": "Experiências Memoráveis",
+    "subtitle": "Transporte confiável da costa do Oceano Índico ao coração de Moçambique.",
+    "airport": {
+      "title": "Transferências de Aeroporto",
+      "description": "Recolhas facilitadas nos aeroportos de Maputo e Inhambane."
+    },
+    "tours": {
+      "title": "Passeios Confiáveis",
+      "description": "Passeios privativos guiados para locais históricos e maravilhas naturais."
+    },
+    "safari": {
+      "title": "Safari e Aventura",
+      "description": "Transporte confortável 4x4 para as suas aventuras no mato e na praia."
+    },
+    "shuttle": {
+      "title": "Serviços de Shuttle",
+      "description": "Logística confiável para eventos corporativos, casamentos e conferências de grande escala."
+    },
+    "learnMore": "Saber Mais"
+  },
+  "booking": {
+    "serviceType": "Tipo de Serviço",
+    "pickup": "Local de Recolha",
+    "dropoff": "Local de Destino",
+    "dateTime": "Data e Hora",
+    "passengers": "Passageiros",
+    "name": "Nome Completo",
+    "email": "Email",
+    "phone": "Telefone",
+    "notes": "Notas Adicionais",
+    "notesPlaceholder": "Número de voo, pedidos especiais, etc.",
+    "submit": "Pedir Orçamento",
+    "submitting": "A enviar...",
+    "options": {
+      "transfer": "Transferência de Rota Fixa",
+      "hourly": "Carro com Motorista (Por Hora)",
+      "tour": "Passeio Turístico Completo",
+      "shuttle": "Shuttle para Grupos"
+    },
+    "passengerOptions": {
+      "sedan": "1–3 (Sedan)",
+      "suv": "4–6 (SUV)",
+      "van": "7–14 (Carrinha)",
+      "coach": "15+ (Autocarro)"
+    },
+    "success": "Obrigado! O seu pedido de reserva foi recebido e entraremos em contacto brevemente para confirmar.",
+    "error": "Não foi possível enviar o seu pedido. Por favor, tente novamente ou contacte-nos diretamente."
+  },
+  "footer": {
+    "tagline": "Definindo o padrão no transporte terrestre confiável em Moçambique.",
+    "description": "De Maputo ao Arquipélago de Bazaruto, proporcionamos experiências de viagem pontuais e premium.",
+    "links": "Links Rápidos",
+    "services": "Serviços",
+    "contact": "Contactar Dispatch",
+    "rights": "Todos os Direitos Reservados."
+  },
+  "language": {
+    "english": "English",
+    "portuguese": "Português",
+    "switch": "Mudar idioma"
+  }
+}

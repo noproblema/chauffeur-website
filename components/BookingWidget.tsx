@@ -1,8 +1,7 @@
-// components/BookingWidget.tsx
-// Created by Qwen 3.7 November 14, 2026
 'use client';
 
 import React, { useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { submitBooking } from '@/app/actions/booking';
 import { BookingFormData, BookingResult, passengerOptions, ServiceType } from '@/lib/booking';
 
@@ -19,6 +18,7 @@ const initialFormData: BookingFormData = {
 };
 
 const BookingWidget: React.FC = () => {
+  const t = useTranslations('booking');
   const [formData, setFormData] = useState<BookingFormData>(initialFormData);
   const [result, setResult] = useState<BookingResult | null>(null);
   const [pending, setPending] = useState(false);
@@ -54,7 +54,7 @@ const BookingWidget: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="col-span-1">
             <label htmlFor="service-type" className="block text-xs font-bold text-brand-gold uppercase tracking-wide mb-1">
-              Service Type
+              {t('serviceType')}
             </label>
             <select
               id="service-type"
@@ -62,10 +62,10 @@ const BookingWidget: React.FC = () => {
               onChange={(e) => updateField('serviceType', e.target.value as ServiceType)}
               className={`w-full bg-slate-800 border ${result?.errors?.serviceType ? 'border-red-500' : 'border-slate-600'} text-white py-3 px-4 rounded focus:outline-none focus:border-brand-gold transition-colors`}
             >
-              <option value="transfer">Fixed Route Transfer</option>
-              <option value="hourly">Car with Driver (Hourly)</option>
-              <option value="tour">Complete Tourist Tour</option>
-              <option value="shuttle">Group Shuttle</option>
+              <option value="transfer">{t('options.transfer')}</option>
+              <option value="hourly">{t('options.hourly')}</option>
+              <option value="tour">{t('options.tour')}</option>
+              <option value="shuttle">{t('options.shuttle')}</option>
             </select>
             {result?.errors?.serviceType && (
               <p className="text-red-400 text-xs mt-1">{result.errors.serviceType}</p>
@@ -74,7 +74,7 @@ const BookingWidget: React.FC = () => {
 
           <div className="col-span-1">
             <label htmlFor="pickup-location" className="block text-xs font-bold text-brand-gold uppercase tracking-wide mb-1">
-              Pickup Location
+              {t('pickup')}
             </label>
             <input
               id="pickup-location"
@@ -91,7 +91,7 @@ const BookingWidget: React.FC = () => {
 
           <div className="col-span-1">
             <label htmlFor="dropoff-location" className="block text-xs font-bold text-brand-gold uppercase tracking-wide mb-1">
-              Drop-off Location
+              {t('dropoff')}
             </label>
             <input
               id="dropoff-location"
@@ -109,7 +109,7 @@ const BookingWidget: React.FC = () => {
 
           <div className="col-span-1">
             <label htmlFor="date-time" className="block text-xs font-bold text-brand-gold uppercase tracking-wide mb-1">
-              Date & Time
+              {t('dateTime')}
             </label>
             <input
               id="date-time"
@@ -125,7 +125,7 @@ const BookingWidget: React.FC = () => {
 
           <div className="col-span-1">
             <label htmlFor="passengers" className="block text-xs font-bold text-brand-gold uppercase tracking-wide mb-1">
-              Passengers
+              {t('passengers')}
             </label>
             <select
               id="passengers"
@@ -133,7 +133,7 @@ const BookingWidget: React.FC = () => {
               onChange={(e) => updateField('passengers', e.target.value)}
               className={`w-full bg-slate-800 border ${result?.errors?.passengers ? 'border-red-500' : 'border-slate-600'} text-white py-3 px-4 rounded focus:outline-none focus:border-brand-gold transition-colors`}
             >
-              <option value="">Select passengers</option>
+              <option value="">{t('passengers')}</option>
               {passengerOptions.map((option) => (
                 <option key={option} value={option}>
                   {option}
@@ -147,7 +147,7 @@ const BookingWidget: React.FC = () => {
 
           <div className="col-span-1">
             <label htmlFor="name" className="block text-xs font-bold text-brand-gold uppercase tracking-wide mb-1">
-              Full Name
+              {t('name')}
             </label>
             <input
               id="name"
@@ -164,7 +164,7 @@ const BookingWidget: React.FC = () => {
 
           <div className="col-span-1">
             <label htmlFor="email" className="block text-xs font-bold text-brand-gold uppercase tracking-wide mb-1">
-              Email
+              {t('email')}
             </label>
             <input
               id="email"
@@ -181,7 +181,7 @@ const BookingWidget: React.FC = () => {
 
           <div className="col-span-1">
             <label htmlFor="phone" className="block text-xs font-bold text-brand-gold uppercase tracking-wide mb-1">
-              Phone
+              {t('phone')}
             </label>
             <input
               id="phone"
@@ -199,13 +199,13 @@ const BookingWidget: React.FC = () => {
 
         <div className="mt-4">
           <label htmlFor="notes" className="block text-xs font-bold text-brand-gold uppercase tracking-wide mb-1">
-            Additional Notes
+            {t('notes')}
           </label>
           <textarea
             id="notes"
             value={formData.notes}
             onChange={(e) => updateField('notes', e.target.value)}
-            placeholder="Flight number, special requests, etc."
+            placeholder={t('notesPlaceholder')}
             rows={3}
             className="w-full bg-slate-800 border border-slate-600 text-white py-3 px-4 rounded focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-500"
           />
@@ -228,7 +228,7 @@ const BookingWidget: React.FC = () => {
             disabled={pending}
             className="bg-brand-red text-white font-bold py-3 px-8 rounded-full hover:bg-red-800 transition-colors w-full md:w-auto shadow-lg shadow-red-900/30 disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            {pending ? 'Submitting...' : 'Get Instant Quote'}
+            {pending ? t('submitting') : t('submit')}
           </button>
         </div>
       </form>

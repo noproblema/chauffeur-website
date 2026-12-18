@@ -1,31 +1,36 @@
-// Components/navbar.tsx
-
-// Created by Qwen 3.7 November 14, 2026
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
 import Image from 'next/image';
+import { Link } from '@/i18n/navigation';
+import { useTranslations, useLocale } from 'next-intl';
+import { usePathname } from '@/i18n/navigation';
 import { Menu, X } from 'lucide-react';
 
 const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
+  const t = useTranslations('nav');
+  const locale = useLocale();
+  const pathname = usePathname();
+
+  const otherLocale = locale === 'en' ? 'pt' : 'en';
+  const otherLocaleHref = `/${otherLocale}${pathname === '/' ? '' : pathname}`;
 
   // Centralized navigation links for easy maintenance
   const navLinks = [
-    { name: 'Home', href: '/' },
-    { name: 'Our Fleet', href: '/fleet' },
-    { name: 'Services', href: '/services' },
-    { name: 'About Us', href: '/about' },
+    { name: t('home'), href: '/' },
+    { name: t('fleet'), href: '/fleet' },
+    { name: t('services'), href: '/services' },
+    { name: t('about'), href: '/about' },
   ];
 
   return (
-    <nav 
+    <nav
       className="fixed w-full z-50 bg-white/95 backdrop-blur-md border-b-4 border-brand-green shadow-sm transition-all duration-300"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
-          
+
           {/* Logo Section */}
           <Link
             href="/"
@@ -56,12 +61,20 @@ const Navbar: React.FC = () => {
                   {link.name}
                 </Link>
               ))}
-              
+
               <Link
                 href="/book"
                 className="bg-brand-green text-white px-6 py-2.5 rounded-full font-bold hover:bg-green-800 transition-all shadow-lg shadow-green-900/20 text-sm"
               >
-                Book Now
+                {t('bookNow')}
+              </Link>
+
+              <Link
+                href={otherLocaleHref}
+                className="text-sm font-semibold text-brand-navy hover:text-brand-red transition-colors uppercase tracking-wide"
+                aria-label={`Switch to ${otherLocale === 'en' ? 'English' : 'Português'}`}
+              >
+                {otherLocale === 'en' ? 'EN' : 'PT'}
               </Link>
             </div>
           </div>
@@ -83,10 +96,10 @@ const Navbar: React.FC = () => {
         </div>
       </div>
 
-      {/* Mobile Menu Dropdown */}
+      {/* Mobile Menu */}
       {isOpen && (
-        <div className="md:hidden bg-white border-t border-gray-100 absolute w-full shadow-xl">
-          <div className="px-4 pt-2 pb-6 space-y-2">
+        <div className="md:hidden bg-white border-b border-brand-sand">
+          <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
@@ -97,14 +110,20 @@ const Navbar: React.FC = () => {
                 {link.name}
               </Link>
             ))}
-            
-            <div className="pt-4 mt-4 border-t border-gray-100">
+            <Link
+              href="/book"
+              className="block text-center w-full bg-brand-green text-white px-4 py-3 rounded-lg font-bold hover:bg-green-800 transition-colors shadow-md"
+              onClick={() => setIsOpen(false)}
+            >
+              {t('bookNow')}
+            </Link>
+            <div className="pt-2 flex justify-center">
               <Link
-                href="/book"
-                className="block text-center w-full bg-brand-green text-white px-4 py-3 rounded-lg font-bold hover:bg-green-800 transition-colors shadow-md"
+                href={otherLocaleHref}
+                className="text-sm font-semibold text-brand-navy hover:text-brand-red transition-colors uppercase tracking-wide"
                 onClick={() => setIsOpen(false)}
               >
-                Book Your Ride
+                {otherLocale === 'en' ? 'English' : 'Português'}
               </Link>
             </div>
           </div>
