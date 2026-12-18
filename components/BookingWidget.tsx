@@ -1,60 +1,237 @@
 // components/BookingWidget.tsx
-//
 // Created by Qwen 3.7 November 14, 2026
 'use client';
 
 import React, { useState } from 'react';
+import { submitBooking } from '@/app/actions/booking';
+import { BookingFormData, BookingResult, passengerOptions, ServiceType } from '@/lib/booking';
 
-type ServiceType = 'transfer' | 'hourly' | 'tour' | 'shuttle';
+const initialFormData: BookingFormData = {
+  serviceType: 'transfer',
+  pickupLocation: '',
+  dropoffLocation: '',
+  dateTime: '',
+  passengers: '',
+  name: '',
+  email: '',
+  phone: '',
+  notes: '',
+};
 
 const BookingWidget: React.FC = () => {
-  const [serviceType, setServiceType] = useState<ServiceType>('transfer');
+  const [formData, setFormData] = useState<BookingFormData>(initialFormData);
+  const [result, setResult] = useState<BookingResult | null>(null);
+  const [pending, setPending] = useState(false);
+
+  const updateField = (field: keyof BookingFormData, value: string) => {
+    setFormData((prev) => ({ ...prev, [field]: value }));
+    if (result?.errors?.[field]) {
+      setResult((prev) =>
+        prev ? { ...prev, errors: { ...prev.errors, [field]: undefined } } : null
+      );
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setPending(true);
+    setResult(null);
+
+    const response = await submitBooking(formData);
+    setResult(response);
+    setPending(false);
+
+    if (response.success) {
+      setFormData(initialFormData);
+    }
+  };
+
+  const needsDropoff = formData.serviceType === 'transfer' || formData.serviceType === 'tour';
 
   return (
-    // Changed to dark background with gold border
     <div className="bg-slate-900 rounded-lg shadow-2xl p-6 max-w-5xl mx-auto -mt-20 relative z-10 border border-slate-700">
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <div className="col-span-1">
-          <label htmlFor="service-type" className="block text-xs font-bold text-brand-gold uppercase tracking-wide mb-1">Service Type</label>
-          <select
-            id="service-type"
-            value={serviceType}
-            onChange={(e) => setServiceType(e.target.value as ServiceType)}
-            className="w-full bg-slate-800 border border-slate-600 text-white py-3 px-4 rounded focus:outline-none focus:border-brand-gold transition-colors"
+      <form onSubmit={handleSubmit}>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="col-span-1">
+            <label htmlFor="service-type" className="block text-xs font-bold text-brand-gold uppercase tracking-wide mb-1">
+              Service Type
+            </label>
+            <select
+              id="service-type"
+              value={formData.serviceType}
+              onChange={(e) => updateField('serviceType', e.target.value as ServiceType)}
+              className={`w-full bg-slate-800 border ${result?.errors?.serviceType ? 'border-red-500' : 'border-slate-600'} text-white py-3 px-4 rounded focus:outline-none focus:border-brand-gold transition-colors`}
+            >
+              <option value="transfer">Fixed Route Transfer</option>
+              <option value="hourly">Car with Driver (Hourly)</option>
+              <option value="tour">Complete Tourist Tour</option>
+              <option value="shuttle">Group Shuttle</option>
+            </select>
+            {result?.errors?.serviceType && (
+              <p className="text-red-400 text-xs mt-1">{result.errors.serviceType}</p>
+            )}
+          </div>
+
+          <div className="col-span-1">
+            <label htmlFor="pickup-location" className="block text-xs font-bold text-brand-gold uppercase tracking-wide mb-1">
+              Pickup Location
+            </label>
+            <input
+              id="pickup-location"
+              type="text"
+              value={formData.pickupLocation}
+              onChange={(e) => updateField('pickupLocation', e.target.value)}
+              placeholder="Airport or Address"
+              className={`w-full bg-slate-800 border ${result?.errors?.pickupLocation ? 'border-red-500' : 'border-slate-600'} text-white py-3 px-4 rounded focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-500`}
+            />
+            {result?.errors?.pickupLocation && (
+              <p className="text-red-400 text-xs mt-1">{result.errors.pickupLocation}</p>
+            )}
+          </div>
+
+          <div className="col-span-1">
+            <label htmlFor="dropoff-location" className="block text-xs font-bold text-brand-gold uppercase tracking-wide mb-1">
+              Drop-off Location
+            </label>
+            <input
+              id="dropoff-location"
+              type="text"
+              value={formData.dropoffLocation}
+              onChange={(e) => updateField('dropoffLocation', e.target.value)}
+              placeholder={needsDropoff ? 'Airport or Address' : 'Optional'}
+              disabled={!needsDropoff}
+              className={`w-full bg-slate-800 border ${result?.errors?.dropoffLocation ? 'border-red-500' : 'border-slate-600'} ${needsDropoff ? 'text-white' : 'text-gray-400'} py-3 px-4 rounded focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-500 disabled:opacity-50 disabled:cursor-not-allowed`}
+            />
+            {result?.errors?.dropoffLocation && (
+              <p className="text-red-400 text-xs mt-1">{result.errors.dropoffLocation}</p>
+            )}
+          </div>
+
+          <div className="col-span-1">
+            <label htmlFor="date-time" className="block text-xs font-bold text-brand-gold uppercase tracking-wide mb-1">
+              Date & Time
+            </label>
+            <input
+              id="date-time"
+              type="datetime-local"
+              value={formData.dateTime}
+              onChange={(e) => updateField('dateTime', e.target.value)}
+              className={`w-full bg-slate-800 border ${result?.errors?.dateTime ? 'border-red-500' : 'border-slate-600'} text-white py-3 px-4 rounded focus:outline-none focus:border-brand-gold transition-colors [color-scheme:dark]`}
+            />
+            {result?.errors?.dateTime && (
+              <p className="text-red-400 text-xs mt-1">{result.errors.dateTime}</p>
+            )}
+          </div>
+
+          <div className="col-span-1">
+            <label htmlFor="passengers" className="block text-xs font-bold text-brand-gold uppercase tracking-wide mb-1">
+              Passengers
+            </label>
+            <select
+              id="passengers"
+              value={formData.passengers}
+              onChange={(e) => updateField('passengers', e.target.value)}
+              className={`w-full bg-slate-800 border ${result?.errors?.passengers ? 'border-red-500' : 'border-slate-600'} text-white py-3 px-4 rounded focus:outline-none focus:border-brand-gold transition-colors`}
+            >
+              <option value="">Select passengers</option>
+              {passengerOptions.map((option) => (
+                <option key={option} value={option}>
+                  {option}
+                </option>
+              ))}
+            </select>
+            {result?.errors?.passengers && (
+              <p className="text-red-400 text-xs mt-1">{result.errors.passengers}</p>
+            )}
+          </div>
+
+          <div className="col-span-1">
+            <label htmlFor="name" className="block text-xs font-bold text-brand-gold uppercase tracking-wide mb-1">
+              Full Name
+            </label>
+            <input
+              id="name"
+              type="text"
+              value={formData.name}
+              onChange={(e) => updateField('name', e.target.value)}
+              placeholder="Your name"
+              className={`w-full bg-slate-800 border ${result?.errors?.name ? 'border-red-500' : 'border-slate-600'} text-white py-3 px-4 rounded focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-500`}
+            />
+            {result?.errors?.name && (
+              <p className="text-red-400 text-xs mt-1">{result.errors.name}</p>
+            )}
+          </div>
+
+          <div className="col-span-1">
+            <label htmlFor="email" className="block text-xs font-bold text-brand-gold uppercase tracking-wide mb-1">
+              Email
+            </label>
+            <input
+              id="email"
+              type="email"
+              value={formData.email}
+              onChange={(e) => updateField('email', e.target.value)}
+              placeholder="you@example.com"
+              className={`w-full bg-slate-800 border ${result?.errors?.email ? 'border-red-500' : 'border-slate-600'} text-white py-3 px-4 rounded focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-500`}
+            />
+            {result?.errors?.email && (
+              <p className="text-red-400 text-xs mt-1">{result.errors.email}</p>
+            )}
+          </div>
+
+          <div className="col-span-1">
+            <label htmlFor="phone" className="block text-xs font-bold text-brand-gold uppercase tracking-wide mb-1">
+              Phone
+            </label>
+            <input
+              id="phone"
+              type="tel"
+              value={formData.phone}
+              onChange={(e) => updateField('phone', e.target.value)}
+              placeholder="+258 84 123 4567"
+              className={`w-full bg-slate-800 border ${result?.errors?.phone ? 'border-red-500' : 'border-slate-600'} text-white py-3 px-4 rounded focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-500`}
+            />
+            {result?.errors?.phone && (
+              <p className="text-red-400 text-xs mt-1">{result.errors.phone}</p>
+            )}
+          </div>
+        </div>
+
+        <div className="mt-4">
+          <label htmlFor="notes" className="block text-xs font-bold text-brand-gold uppercase tracking-wide mb-1">
+            Additional Notes
+          </label>
+          <textarea
+            id="notes"
+            value={formData.notes}
+            onChange={(e) => updateField('notes', e.target.value)}
+            placeholder="Flight number, special requests, etc."
+            rows={3}
+            className="w-full bg-slate-800 border border-slate-600 text-white py-3 px-4 rounded focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-500"
+          />
+        </div>
+
+        <div className="mt-6 flex flex-col md:flex-row items-center justify-between gap-4">
+          {result?.message && (
+            <div
+              className={`text-sm ${result.success ? 'text-green-400' : 'text-red-400'}`}
+              role={result.success ? 'status' : 'alert'}
+            >
+              {result.success && result.reference && (
+                <span className="block font-semibold">Reference: {result.reference}</span>
+              )}
+              {result.message}
+            </div>
+          )}
+          <button
+            type="submit"
+            disabled={pending}
+            className="bg-brand-coral text-white font-bold py-3 px-8 rounded-full hover:bg-orange-600 transition-colors w-full md:w-auto shadow-lg shadow-orange-500/30 disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            <option value="transfer">Fixed Route Transfer</option>
-            <option value="hourly">Car with Driver (Hourly)</option>
-            <option value="tour">Complete Tourist Tour</option>
-            <option value="shuttle">Group Shuttle</option>
-          </select>
+            {pending ? 'Submitting...' : 'Get Instant Quote'}
+          </button>
         </div>
-
-        <div className="col-span-1">
-          <label htmlFor="pickup-location" className="block text-xs font-bold text-brand-gold uppercase tracking-wide mb-1">Pickup Location</label>
-          <input id="pickup-location" type="text" placeholder="Airport or Address" className="w-full bg-slate-800 border border-slate-600 text-white py-3 px-4 rounded focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-500" />
-        </div>
-
-        <div className="col-span-1">
-          <label htmlFor="date-time" className="block text-xs font-bold text-brand-gold uppercase tracking-wide mb-1">Date & Time</label>
-          <input id="date-time" type="datetime-local" className="w-full bg-slate-800 border border-slate-600 text-white py-3 px-4 rounded focus:outline-none focus:border-brand-gold transition-colors [color-scheme:dark]" />
-        </div>
-
-        <div className="col-span-1">
-          <label htmlFor="passengers" className="block text-xs font-bold text-brand-gold uppercase tracking-wide mb-1">Passengers</label>
-          <select id="passengers" className="w-full bg-slate-800 border border-slate-600 text-white py-3 px-4 rounded focus:outline-none focus:border-brand-gold transition-colors">
-            <option>1-3 (Sedan)</option>
-            <option>4-6 (SUV)</option>
-            <option>7-14 (Van)</option>
-            <option>15+ (Coach)</option>
-          </select>
-        </div>
-      </div>
-
-      <div className="mt-6 flex justify-end">
-        <button className="bg-brand-coral text-white font-bold py-3 px-8 rounded-full hover:bg-orange-600 transition-colors w-full md:w-auto shadow-lg shadow-orange-500/30">
-          Get Instant Quote
-        </button>
-      </div>
+      </form>
     </div>
   );
 };
