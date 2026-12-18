@@ -18,7 +18,7 @@ const playfair = Playfair_Display({
 })
 
 export const metadata: Metadata = {
-  title: 'Mozambique Elite Chauffeur | Luxury Transfers & Tours',
+  title: 'No Food for Lazy Man | Luxury Transfers & Tours',
   description:
     'Luxury transfers, bespoke safaris, and premium chauffeur services across Mozambique. From Maputo to Bazaruto, travel in comfort and style.',
   keywords: [
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     'corporate shuttle',
   ],
   openGraph: {
-    title: 'Mozambique Elite Chauffeur',
+    title: 'No Food for Lazy Man',
     description:
       'Luxury transfers, bespoke safaris, and premium chauffeur services across Mozambique.',
   },

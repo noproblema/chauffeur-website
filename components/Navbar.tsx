@@ -5,6 +5,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Menu, X } from 'lucide-react';
 
 const Navbar: React.FC = () => {
@@ -26,15 +27,20 @@ const Navbar: React.FC = () => {
         <div className="flex items-center justify-between h-20">
           
           {/* Logo Section */}
-          <Link 
-            href="/" 
-            className="flex-shrink-0 flex items-center gap-2"
+          <Link
+            href="/"
+            className="flex-shrink-0 flex items-center gap-3"
           >
-            <span className="font-serif text-2xl text-brand-teal tracking-wide font-bold">
-              MOZAMBIQUE
-            </span>
-            <span className="font-serif text-2xl text-brand-gold tracking-wide font-bold">
-              ELITE
+            <Image
+              src="/logo.png"
+              alt="No Food for Lazy Man logo"
+              width={48}
+              height={48}
+              className="rounded-full"
+              priority
+            />
+            <span className="font-serif text-xl text-brand-teal tracking-wide font-bold hidden sm:inline">
+              No Food for Lazy Man
             </span>
           </Link>
 

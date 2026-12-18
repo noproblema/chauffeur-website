@@ -27,9 +27,9 @@ const Footer: React.FC = () => {
           
           {/* Brand Column */}
           <div className="col-span-1">
-            <h4 className="font-serif text-2xl text-brand-gold mb-6">MOZAMBIQUE ELITE</h4>
+            <h4 className="font-serif text-2xl text-brand-gold mb-6">NO FOOD FOR LAZY MAN</h4>
             <p className="text-gray-300 text-sm leading-relaxed">
-              Setting the standard in luxury ground transportation across Mozambique. 
+              Setting the standard in luxury ground transportation across Mozambique.
               From Maputo to the Bazaruto Archipelago, we provide punctual and premium travel experiences.
             </p>
           </div>
@@ -70,7 +70,7 @@ const Footer: React.FC = () => {
                 <span className="mr-3 text-brand-teal">📞</span> +258 84 123 4567
               </li>
               <li className="flex items-center">
-                <span className="mr-3 text-brand-teal">✉️</span> info@mozambiqueelite.co.mz
+                <span className="mr-3 text-brand-teal">✉️</span> info@nofodlzy.co.mz
               </li>
               <li className="flex items-start">
                 <span className="mr-3 text-brand-teal">📍</span> 
@@ -82,7 +82,7 @@ const Footer: React.FC = () => {
 
         {/* Copyright */}
         <div className="border-t border-gray-700 pt-8 flex flex-col md:flex-row justify-between items-center text-gray-400 text-sm">
-          <p>&copy; {currentYear} Mozambique Elite Chauffeur. All Rights Reserved.</p>
+          <p>&copy; {currentYear} No Food for Lazy Man. All Rights Reserved.</p>
           <div className="flex space-x-6 mt-4 md:mt-0">
             <Link href="/privacy" className="hover:text-brand-gold">Privacy Policy</Link>
             <Link href="/terms" className="hover:text-brand-gold">Terms of Service</Link>

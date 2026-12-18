@@ -1,4 +1,4 @@
-# 🇲🇿 Mozambique Elite Chauffeur Services
+# 🇲🇿 No Food for Lazy Man Transport
 
 A modern, high-performance website for a premium chauffeur and tourism service based in Mozambique. Built with **Next.js 16**, **TypeScript**, **React 19**, and **Tailwind CSS v4**.
 
@@ -37,8 +37,8 @@ The design reflects the beauty of Mozambique:
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/your-username/mozambique-elite-chauffeur.git
-   cd mozambique-elite-chauffeur
+   git clone https://github.com/your-username/no-food-for-lazy-man.git
+   cd no-food-for-lazy-man
    ```
 
 2. Install dependencies:

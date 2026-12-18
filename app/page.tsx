@@ -1,5 +1,6 @@
 // app/page.tsx
 // Created by Qwen 3.7 November 14, 2026
+import Image from 'next/image';
 import BookingWidget from '@/components/BookingWidget';
 import ServiceCard from '@/components/ServiceCard';
 import { Plane, Map, Sun, Users } from 'lucide-react';
@@ -18,9 +19,15 @@ export default function Home() {
         <div className="absolute inset-0 bg-gradient-to-r from-brand-teal/50 to-brand-navy/70"></div>
         
         <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
-          <h1 className="font-serif text-5xl md:text-7xl text-white font-bold mb-6 leading-tight drop-shadow-lg">
-            Discover Mozambique in <span className="text-brand-gold">Style</span>
-          </h1>
+          <div className="relative w-full max-w-2xl aspect-[4/1] mx-auto mb-6">
+            <Image
+              src="/title_text.png"
+              alt="No Food for Lazy Man Transport"
+              fill
+              className="object-contain drop-shadow-lg"
+              priority
+            />
+          </div>
           <p className="text-xl text-brand-sand mb-10 font-light max-w-2xl mx-auto">
             From the streets of Maputo to the beaches of Bazaruto. Experience premium transfers, bespoke safaris, and luxury tours.
           </p>
