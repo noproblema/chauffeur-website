@@ -13,7 +13,7 @@ export default function FleetPage() {
     <>
       <PageHeader
         title="Our Fleet"
-        description="A vehicle for every journey, from executive sedans to reliable coaches."
+        description="Based in Tofo, Inhambane — a vehicle for every journey across Mozambique."
       />
       <Section>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">

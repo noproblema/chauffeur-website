@@ -49,7 +49,7 @@ export default function Home() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           <ServiceCard
             title="Airport Transfers"
-            description="Seamless pickups from Maputo, Vilankulu, and Pemba airports."
+            description="Seamless pickups from Maputo and Inhambane airports."
             icon={<Plane size={24} className="text-brand-teal" />}
             href="/services/transfers"
           />

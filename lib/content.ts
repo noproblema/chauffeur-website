@@ -3,7 +3,7 @@ export const businessName = 'No Food for Lazy Man';
 export const contact = {
   phone: '+258 84 123 4567',
   email: 'info@nofodlzy.co.mz',
-  address: 'Av. Julius Nyerere, Maputo, Mozambique',
+  address: 'Tofo, Inhambane, Mozambique',
 };
 
 export type Service = {
@@ -18,7 +18,7 @@ export const services: Service[] = [
   {
     slug: 'transfers',
     title: 'Airport Transfers',
-    shortDescription: 'Seamless pickups from Maputo, Vilankulu, and Pemba airports.',
+    shortDescription: 'Seamless pickups from Maputo and Inhambane airports.',
     fullDescription:
       'Start or end your journey with a stress-free airport transfer. Our professional drivers track your flight and greet you on arrival, ensuring a smooth ride to your destination.',
     features: ['Flight tracking', 'Meet & greet', 'Luggage assistance', '24/7 availability'],
@@ -90,7 +90,7 @@ export const faqs = [
   },
   {
     question: 'Do you operate outside Maputo?',
-    answer: 'Yes. We provide transfers and tours across Mozambique, including Vilankulu, Pemba, and the Bazaruto Archipelago region.',
+    answer: 'Yes. We provide transfers and tours across Mozambique, including Vilanculos, Inhambane, and the Bazaruto Archipelago region.',
   },
   {
     question: 'Can I book a vehicle by the hour?',

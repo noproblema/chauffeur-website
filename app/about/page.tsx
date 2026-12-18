@@ -19,9 +19,9 @@ export default function AboutPage() {
         <div className="max-w-3xl mx-auto space-y-6 text-brand-navy/80">
           <p>
             No Food for Lazy Man was founded on a simple belief: getting from one place to another
-            should be safe, comfortable, and completely stress-free. What started as a small fleet in
-            Maputo has grown into a trusted transport partner for visitors, locals, and businesses
-            across Mozambique.
+            should be safe, comfortable, and completely stress-free. Based in Tofo, Inhambane, we have
+            grown into a trusted transport partner for visitors, locals, and businesses across
+            Mozambique.
           </p>
           <p>
             Our drivers know the roads, the shortcuts, and the hidden gems from the capital to the
