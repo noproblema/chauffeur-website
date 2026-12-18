@@ -1,7 +1,7 @@
 // Created by Qwen 3.7 November 14, 2026
 import './globals.css'
 import type { Metadata } from 'next'
-import { Inter, Playfair_Display } from 'next/font/google'
+import { Inter, Abril_Fatface } from 'next/font/google'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 
@@ -11,9 +11,10 @@ const inter = Inter({
   display: 'swap',
 })
 
-const playfair = Playfair_Display({ 
-  subsets: ['latin'], 
-  variable: '--font-playfair',
+const abril = Abril_Fatface({
+  weight: '400',
+  subsets: ['latin'],
+  variable: '--font-abril',
   display: 'swap',
 })
 
@@ -42,7 +43,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${playfair.variable}`}>
+    <html lang="en" className={`${inter.variable} ${abril.variable}`}>
       <body className="bg-brand-light text-brand-dark antialiased">
         <Navbar />
         <main className="min-h-screen pt-20"> {/* pt-20 to account for fixed navbar */}

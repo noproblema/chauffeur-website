@@ -226,7 +226,7 @@ const BookingWidget: React.FC = () => {
           <button
             type="submit"
             disabled={pending}
-            className="bg-brand-coral text-white font-bold py-3 px-8 rounded-full hover:bg-orange-600 transition-colors w-full md:w-auto shadow-lg shadow-orange-500/30 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="bg-brand-red text-white font-bold py-3 px-8 rounded-full hover:bg-red-800 transition-colors w-full md:w-auto shadow-lg shadow-red-900/30 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {pending ? 'Submitting...' : 'Get Instant Quote'}
           </button>

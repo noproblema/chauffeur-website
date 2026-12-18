@@ -16,8 +16,8 @@ interface ServiceCardProps {
 
 const ServiceCard: React.FC<ServiceCardProps> = ({ title, description, icon, href }) => {
   return (
-    <div className="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-brand-teal/10 group h-full flex flex-col">
-      <div className="h-14 w-14 bg-brand-sand rounded-full flex items-center justify-center mb-6 text-brand-teal group-hover:bg-brand-teal group-hover:text-white transition-colors duration-300">
+    <div className="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-brand-green/10 group h-full flex flex-col">
+      <div className="h-14 w-14 bg-brand-sand rounded-full flex items-center justify-center mb-6 text-brand-green group-hover:bg-brand-green group-hover:text-white transition-colors duration-300">
         {icon}
       </div>
       
@@ -32,7 +32,7 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ title, description, icon, hre
       
       <Link
         href={href}
-        className="inline-flex items-center text-brand-teal font-semibold hover:text-brand-gold transition-colors mt-auto"
+        className="inline-flex items-center text-brand-green font-semibold hover:text-brand-red transition-colors mt-auto"
       >
         Learn More <ArrowRight size={16} className="ml-2" />
       </Link>

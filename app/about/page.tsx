@@ -32,7 +32,7 @@ export default function AboutPage() {
             We are proud to be a locally owned business that invests in our team and our community,
             because reliable service starts with people who care.
           </p>
-          <div className="pt-8 border-t border-brand-teal/10">
+          <div className="pt-8 border-t border-brand-green/10">
             <h3 className="font-serif text-2xl font-bold text-brand-navy mb-4">Contact</h3>
             <p className="mb-1"><strong>Phone:</strong> {contact.phone}</p>
             <p className="mb-1"><strong>Email:</strong> {contact.email}</p>

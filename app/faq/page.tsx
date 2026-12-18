@@ -18,7 +18,7 @@ export default function FaqPage() {
       <Section>
         <div className="max-w-3xl mx-auto space-y-8">
           {faqs.map((faq, index) => (
-            <div key={index} className="bg-white p-6 rounded-xl shadow-sm border border-brand-teal/10">
+            <div key={index} className="bg-white p-6 rounded-xl shadow-sm border border-brand-green/10">
               <h3 className="font-serif text-xl font-bold text-brand-navy mb-2">{faq.question}</h3>
               <p className="text-brand-navy/80">{faq.answer}</p>
             </div>

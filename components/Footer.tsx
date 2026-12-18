@@ -1,6 +1,7 @@
 // Created by Qwen 3.7 November 14, 2026
 import React from 'react';
 import Link from 'next/link';
+import { contact } from '@/lib/content';
 
 const Footer: React.FC = () => {
   const currentYear = '2026';
@@ -21,7 +22,7 @@ const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="bg-brand-navy text-white py-16 border-t border-brand-teal/20">
+    <footer className="bg-brand-navy text-white py-16 border-t-4 border-brand-red">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
           
@@ -40,7 +41,7 @@ const Footer: React.FC = () => {
             <ul className="space-y-3 text-gray-300 text-sm">
               {footerLinks.quick.map((link) => (
                 <li key={link.name}>
-                  <Link href={link.href} className="hover:text-brand-teal transition-colors">
+                  <Link href={link.href} className="hover:text-brand-green transition-colors">
                     {link.name}
                   </Link>
                 </li>
@@ -54,7 +55,7 @@ const Footer: React.FC = () => {
             <ul className="space-y-3 text-gray-300 text-sm">
               {footerLinks.services.map((link) => (
                 <li key={link.name}>
-                  <Link href={link.href} className="hover:text-brand-teal transition-colors">
+                  <Link href={link.href} className="hover:text-brand-green transition-colors">
                     {link.name}
                   </Link>
                 </li>
@@ -67,14 +68,14 @@ const Footer: React.FC = () => {
             <h4 className="font-bold text-brand-gold mb-6 uppercase tracking-wider text-sm">Contact Dispatch</h4>
             <ul className="space-y-3 text-gray-300 text-sm">
               <li className="flex items-center">
-                <span className="mr-3 text-brand-teal">📞</span> +258 84 123 4567
+                <span className="mr-3 text-brand-green">📞</span> {contact.phone}
               </li>
               <li className="flex items-center">
-                <span className="mr-3 text-brand-teal">✉️</span> info@nofodlzy.co.mz
+                <span className="mr-3 text-brand-green">✉️</span> {contact.email}
               </li>
               <li className="flex items-start">
-                <span className="mr-3 text-brand-teal">📍</span> 
-                <span>Av. Julius Nyerere, Maputo<br />Mozambique</span>
+                <span className="mr-3 text-brand-green">📍</span>
+                <span>{contact.address}</span>
               </li>
             </ul>
           </div>

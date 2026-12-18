@@ -3,20 +3,46 @@
 
 /* Define your custom theme variables here */
 @theme {
-  /* Mozambican Tropical Palette */
-  --color-brand-teal: #0D9488;       /* Ocean Water */
-  --color-brand-gold: #EAB308;       /* Sunset/Premium */
-  --color-brand-navy: #1e293b;       /* Deep Ocean/Text */
-  --color-brand-sand: #E6DCC3;       /* Warm Background */
-  --color-brand-coral: #F97316;      /* Accent for buttons/highlights */
+  /* Mozambican Flag & Landscape Palette */
+  --color-brand-green: #006747;      /* Flag green — primary action */
+  --color-brand-red: #C8102E;        /* Flag red — highlights & CTAs */
+  --color-brand-gold: #FFD100;       /* Flag yellow/gold — premium accents */
+  --color-brand-navy: #1B263B;       /* Deep ocean/text */
+  --color-brand-sand: #F5E6C8;       /* Warm background */
+  --color-brand-earth: #B85C38;      /* Terracotta / African earth */
+  --color-brand-teal: #0D9488;       /* Indian Ocean water */
+  --color-brand-cream: #FFF8E7;      /* Light cream */
 
   /* Fonts */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-playfair), ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-serif: var(--font-abril), ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
 }
 
 body {
   font-family: var(--font-sans);
   background-color: var(--color-brand-sand);
   color: var(--color-brand-navy);
+}
+
+/* Capulana-inspired subtle geometric pattern */
+.pattern-capulana {
+  background-color: var(--color-brand-sand);
+  background-image:
+    radial-gradient(circle at 10% 20%, var(--color-brand-green) 0%, transparent 20%),
+    radial-gradient(circle at 90% 80%, var(--color-brand-red) 0%, transparent 20%),
+    radial-gradient(circle at 50% 50%, var(--color-brand-gold) 0%, transparent 15%);
+  background-size: 120px 120px, 160px 160px, 200px 200px;
+  background-blend-mode: multiply;
+}
+
+/* African sun motif border */
+.border-kente {
+  border-image: linear-gradient(
+    90deg,
+    var(--color-brand-green) 0%,
+    var(--color-brand-gold) 25%,
+    var(--color-brand-red) 50%,
+    var(--color-brand-gold) 75%,
+    var(--color-brand-green) 100%
+  ) 1;
 }

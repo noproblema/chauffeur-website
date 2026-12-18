@@ -21,7 +21,7 @@ const Navbar: React.FC = () => {
 
   return (
     <nav 
-      className="fixed w-full z-50 bg-white/95 backdrop-blur-md border-b border-brand-teal/10 shadow-sm transition-all duration-300"
+      className="fixed w-full z-50 bg-white/95 backdrop-blur-md border-b-4 border-brand-green shadow-sm transition-all duration-300"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
@@ -39,7 +39,7 @@ const Navbar: React.FC = () => {
               className="rounded-full"
               priority
             />
-            <span className="font-serif text-xl text-brand-teal tracking-wide font-bold hidden sm:inline">
+            <span className="font-serif text-xl text-brand-green tracking-wide font-bold hidden sm:inline">
               No Food for Lazy Man
             </span>
           </Link>
@@ -51,7 +51,7 @@ const Navbar: React.FC = () => {
                 <Link
                   key={link.name}
                   href={link.href}
-                  className="text-brand-navy hover:text-brand-teal font-medium transition-colors duration-200 px-1 py-2 text-sm"
+                  className="text-brand-navy hover:text-brand-green font-medium transition-colors duration-200 px-1 py-2 text-sm"
                 >
                   {link.name}
                 </Link>
@@ -59,7 +59,7 @@ const Navbar: React.FC = () => {
               
               <Link
                 href="/book"
-                className="bg-brand-teal text-white px-6 py-2.5 rounded-full font-bold hover:bg-teal-700 transition-all shadow-lg shadow-teal-500/20 text-sm"
+                className="bg-brand-green text-white px-6 py-2.5 rounded-full font-bold hover:bg-green-800 transition-all shadow-lg shadow-green-900/20 text-sm"
               >
                 Book Now
               </Link>
@@ -70,7 +70,7 @@ const Navbar: React.FC = () => {
           <div className="-mr-2 flex md:hidden">
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="inline-flex items-center justify-center p-2 rounded-md text-brand-navy hover:text-brand-teal hover:bg-brand-sand focus:outline-none transition-colors"
+              className="inline-flex items-center justify-center p-2 rounded-md text-brand-navy hover:text-brand-green hover:bg-brand-sand focus:outline-none transition-colors"
               aria-label="Main menu"
             >
               {isOpen ? (
@@ -91,7 +91,7 @@ const Navbar: React.FC = () => {
               <Link
                 key={link.name}
                 href={link.href}
-                className="block px-3 py-3 rounded-md text-base font-medium text-brand-navy hover:text-brand-teal hover:bg-brand-sand transition-colors"
+                className="block px-3 py-3 rounded-md text-base font-medium text-brand-navy hover:text-brand-green hover:bg-brand-sand transition-colors"
                 onClick={() => setIsOpen(false)}
               >
                 {link.name}
@@ -101,7 +101,7 @@ const Navbar: React.FC = () => {
             <div className="pt-4 mt-4 border-t border-gray-100">
               <Link
                 href="/book"
-                className="block text-center w-full bg-brand-teal text-white px-4 py-3 rounded-lg font-bold hover:bg-teal-700 transition-colors shadow-md"
+                className="block text-center w-full bg-brand-green text-white px-4 py-3 rounded-lg font-bold hover:bg-green-800 transition-colors shadow-md"
                 onClick={() => setIsOpen(false)}
               >
                 Book Your Ride

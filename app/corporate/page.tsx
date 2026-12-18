@@ -29,7 +29,7 @@ export default function CorporatePage() {
             <li>Priority booking and dispatch</li>
             <li>Custom reporting and tracking</li>
           </ul>
-          <div className="pt-8 border-t border-brand-teal/10">
+          <div className="pt-8 border-t border-brand-green/10">
             <h3 className="font-serif text-2xl font-bold text-brand-navy mb-4">Get in Touch</h3>
             <p className="mb-1"><strong>Phone:</strong> {contact.phone}</p>
             <p className="mb-1"><strong>Email:</strong> {contact.email}</p>
