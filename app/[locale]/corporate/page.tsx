@@ -1,39 +1,40 @@
 import type { Metadata } from 'next';
+import { getTranslations } from 'next-intl/server';
 import PageHeader from '@/components/PageHeader';
 import Section from '@/components/Section';
 import { contact } from '@/lib/content';
 
-export const metadata: Metadata = {
-  title: 'Corporate Accounts | No Food for Lazy Man',
-  description: 'Tailored transport solutions for businesses, conferences, and events in Mozambique.',
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('corporate.metadata');
+  return {
+    title: t('title'),
+    description: t('description'),
+  };
+}
 
-export default function CorporatePage() {
+export default async function CorporatePage() {
+  const t = await getTranslations('corporate');
+
   return (
     <>
       <PageHeader
-        title="Corporate Accounts"
-        description="Reliable transport solutions for businesses, conferences, and events."
+        title={t('title')}
+        description={t('subtitle')}
       />
       <Section>
         <div className="max-w-3xl mx-auto space-y-6 text-brand-navy/80">
-          <p>
-            No Food for Lazy Man partners with businesses of all sizes to provide dependable ground
-            transportation. From daily staff shuttles to VIP airport transfers and large conference
-            logistics, we design solutions that fit your schedule and budget.
-          </p>
-          <h3 className="font-serif text-2xl font-bold text-brand-navy">Benefits</h3>
+          <p>{t('paragraph1')}</p>
+          <h3 className="font-serif text-2xl font-bold text-brand-navy">{t('benefitsTitle')}</h3>
           <ul className="list-disc list-inside space-y-2">
-            <li>Consolidated monthly invoicing</li>
-            <li>Dedicated account manager</li>
-            <li>Priority booking and dispatch</li>
-            <li>Custom reporting and tracking</li>
+            {Array.from({ length: 4 }).map((_, index) => (
+              <li key={index}>{t(`benefits.${index}`)}</li>
+            ))}
           </ul>
           <div className="pt-8 border-t border-brand-green/10">
-            <h3 className="font-serif text-2xl font-bold text-brand-navy mb-4">Get in Touch</h3>
-            <p className="mb-1"><strong>Phone:</strong> {contact.phone}</p>
-            <p className="mb-1"><strong>Email:</strong> {contact.email}</p>
-            <p><strong>Address:</strong> {contact.address}</p>
+            <h3 className="font-serif text-2xl font-bold text-brand-navy mb-4">{t('contactTitle')}</h3>
+            <p className="mb-1"><strong>{t('phoneLabel')}:</strong> {contact.phone}</p>
+            <p className="mb-1"><strong>{t('emailLabel')}:</strong> {contact.email}</p>
+            <p><strong>{t('addressLabel')}:</strong> {contact.address}</p>
           </div>
         </div>
       </Section>

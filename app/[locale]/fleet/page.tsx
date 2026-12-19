@@ -1,19 +1,25 @@
 import type { Metadata } from 'next';
+import { getTranslations } from 'next-intl/server';
 import PageHeader from '@/components/PageHeader';
 import Section from '@/components/Section';
 import { fleet } from '@/lib/content';
 
-export const metadata: Metadata = {
-  title: 'Our Fleet | No Food for Lazy Man',
-  description: 'Explore our range of executive sedans, premium SUVs, minivans, and reliable coaches.',
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('fleet.metadata');
+  return {
+    title: t('title'),
+    description: t('description'),
+  };
+}
 
-export default function FleetPage() {
+export default async function FleetPage() {
+  const t = await getTranslations('fleet');
+
   return (
     <>
       <PageHeader
-        title="Our Fleet"
-        description="Based in Tofo, Inhambane — a vehicle for every journey across Mozambique."
+        title={t('title')}
+        description={t('subtitle')}
       />
       <Section>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -28,7 +34,7 @@ export default function FleetPage() {
               <p className="text-brand-green font-semibold mb-4">{vehicle.capacity}</p>
               <p className="text-brand-navy/80 mb-4">{vehicle.description}</p>
               <p className="text-sm text-brand-navy/60">
-                <span className="font-semibold">Ideal for:</span> {vehicle.idealFor}
+                <span className="font-semibold">{t('idealFor')}:</span> {vehicle.idealFor}
               </p>
             </div>
           ))}

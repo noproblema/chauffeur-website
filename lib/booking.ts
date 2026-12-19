@@ -28,56 +28,66 @@ export const passengerOptions = [
 
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export function validateBooking(data: BookingFormData): BookingResult {
+export async function validateBooking(
+  data: BookingFormData,
+  locale: 'en' | 'pt' = 'en'
+): Promise<BookingResult> {
+  const messages = (await import(`@/messages/${locale}.json`)).default as Record<string, unknown>;
+  const bookingMessages = ((messages.booking as Record<string, unknown>)?.errors as Record<string, string>) || {};
+  const bookingRoot = (messages.booking as Record<string, string>) || {};
   const errors: Partial<Record<keyof BookingFormData, string>> = {};
 
   if (!data.serviceType) {
-    errors.serviceType = 'Please select a service type.';
+    errors.serviceType = bookingMessages.serviceType;
   }
 
   if (!data.pickupLocation.trim() || data.pickupLocation.trim().length < 2) {
-    errors.pickupLocation = 'Pickup location is required.';
+    errors.pickupLocation = bookingMessages.pickupLocation;
   }
 
   if ((data.serviceType === 'transfer' || data.serviceType === 'tour') && !data.dropoffLocation.trim()) {
-    errors.dropoffLocation = 'Drop-off location is required for this service.';
+    errors.dropoffLocation = bookingMessages.dropoffLocation;
   }
 
   if (!data.dateTime) {
-    errors.dateTime = 'Please select a date and time.';
+    errors.dateTime = bookingMessages.dateTime;
   } else {
     const selected = new Date(data.dateTime);
     const now = new Date();
     if (selected < now) {
-      errors.dateTime = 'Please choose a future date and time.';
+      errors.dateTime = bookingMessages.dateTime;
     }
   }
 
   if (!data.passengers) {
-    errors.passengers = 'Please select the number of passengers.';
+    errors.passengers = bookingMessages.passengers;
   }
 
   if (!data.name.trim() || data.name.trim().length < 2) {
-    errors.name = 'Please enter your full name.';
+    errors.name = bookingMessages.name;
   }
 
   if (!data.email.trim() || !emailRegex.test(data.email)) {
-    errors.email = 'Please enter a valid email address.';
+    errors.email = bookingMessages.email;
   }
 
   if (!data.phone.trim() || data.phone.trim().length < 8) {
-    errors.phone = 'Please enter a valid phone number.';
+    errors.phone = bookingMessages.phone;
   }
 
   if (Object.keys(errors).length > 0) {
-    return { success: false, message: 'Please fix the errors below.', errors };
+    return {
+      success: false,
+      message: bookingRoot.error || 'Please fix the errors below.',
+      errors,
+    };
   }
 
   const reference = `NFL-${Date.now().toString(36).toUpperCase()}`;
 
   return {
     success: true,
-    message: 'Booking request received. We will contact you shortly to confirm.',
+    message: bookingRoot.success || 'Booking request received. We will contact you shortly to confirm.',
     reference,
   };
 }

@@ -2,8 +2,14 @@
 
 import { BookingFormData, BookingResult, validateBooking } from '@/lib/booking';
 
-export async function submitBooking(data: BookingFormData): Promise<BookingResult> {
-  const result = validateBooking(data);
+export async function submitBooking(
+  data: BookingFormData,
+  locale: 'en' | 'pt' = 'en'
+): Promise<BookingResult> {
+  const messages = (await import(`@/messages/${locale}.json`)).default as Record<string, unknown>;
+  const bookingMessages = (messages.booking as Record<string, string>) || {};
+
+  const result = await validateBooking(data, locale);
 
   if (!result.success) {
     return result;
@@ -36,14 +42,14 @@ export async function submitBooking(data: BookingFormData): Promise<BookingResul
     if (!response.ok) {
       return {
         success: false,
-        message: 'We could not submit your request right now. Please try again or contact us directly.',
+        message: bookingMessages.error || 'We could not submit your request right now.',
       };
     }
   }
 
   return {
     success: true,
-    message: 'Thank you! Your booking request has been received and we will contact you shortly to confirm.',
+    message: bookingMessages.success || 'Thank you! Your booking request has been received.',
     reference: result.reference,
   };
 }

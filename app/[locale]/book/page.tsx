@@ -1,19 +1,25 @@
 import type { Metadata } from 'next';
+import { getTranslations } from 'next-intl/server';
 import BookingWidget from '@/components/BookingWidget';
 import PageHeader from '@/components/PageHeader';
 import Section from '@/components/Section';
 
-export const metadata: Metadata = {
-  title: 'Book a Ride | No Food for Lazy Man',
-  description: 'Book your reliable transfer, tour, or shuttle in Mozambique.',
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('book.metadata');
+  return {
+    title: t('title'),
+    description: t('description'),
+  };
+}
 
-export default function BookPage() {
+export default async function BookPage() {
+  const t = await getTranslations('book');
+
   return (
     <>
       <PageHeader
-        title="Book a Ride"
-        description="Reserve your reliable transfer, tour, or shuttle in minutes."
+        title={t('title')}
+        description={t('subtitle')}
       />
       <Section>
         <div className="max-w-4xl mx-auto">

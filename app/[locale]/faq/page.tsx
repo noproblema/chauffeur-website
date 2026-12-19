@@ -1,19 +1,25 @@
 import type { Metadata } from 'next';
+import { getTranslations } from 'next-intl/server';
 import PageHeader from '@/components/PageHeader';
 import Section from '@/components/Section';
 import { faqs } from '@/lib/content';
 
-export const metadata: Metadata = {
-  title: 'FAQs | No Food for Lazy Man',
-  description: 'Find answers to frequently asked questions about our transport services.',
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('faq.metadata');
+  return {
+    title: t('title'),
+    description: t('description'),
+  };
+}
 
-export default function FaqPage() {
+export default async function FaqPage() {
+  const t = await getTranslations('faq');
+
   return (
     <>
       <PageHeader
-        title="Frequently Asked Questions"
-        description="Everything you need to know about booking with us."
+        title={t('title')}
+        description={t('subtitle')}
       />
       <Section>
         <div className="max-w-3xl mx-auto space-y-8">

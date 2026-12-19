@@ -43,32 +43,32 @@ export default async function Home() {
       {/* Services Grid */}
       <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="font-serif text-4xl font-bold text-brand-navy mb-4">{t('services.title')}</h2>
-          <p className="text-brand-green/80 max-w-2xl mx-auto">{t('services.subtitle')}</p>
+          <h2 className="font-serif text-4xl font-bold text-brand-navy mb-4">{t('homeServices.title')}</h2>
+          <p className="text-brand-green/80 max-w-2xl mx-auto">{t('homeServices.subtitle')}</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           <ServiceCard
-            title={t('services.airport.title')}
-            description={t('services.airport.description')}
+            title={t('homeServices.airport.title')}
+            description={t('homeServices.airport.description')}
             icon={<Plane size={24} className="text-brand-green" />}
             href="/services/transfers"
           />
           <ServiceCard
-            title={t('services.tours.title')}
-            description={t('services.tours.description')}
+            title={t('homeServices.tours.title')}
+            description={t('homeServices.tours.description')}
             icon={<Map size={24} className="text-brand-green" />}
             href="/services/tours"
           />
           <ServiceCard
-            title={t('services.safari.title')}
-            description={t('services.safari.description')}
+            title={t('homeServices.safari.title')}
+            description={t('homeServices.safari.description')}
             icon={<Sun size={24} className="text-brand-green" />}
             href="/services/tours"
           />
           <ServiceCard
-            title={t('services.shuttle.title')}
-            description={t('services.shuttle.description')}
+            title={t('homeServices.shuttle.title')}
+            description={t('homeServices.shuttle.description')}
             icon={<Users size={24} className="text-brand-green" />}
             href="/services/shuttles"
           />

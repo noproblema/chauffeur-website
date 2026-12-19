@@ -1,22 +1,29 @@
 import type { Metadata } from 'next';
+import { getTranslations } from 'next-intl/server';
 import PageHeader from '@/components/PageHeader';
 import Section from '@/components/Section';
 import { services } from '@/lib/content';
 
 const service = services.find((s) => s.slug === 'hourly')!;
 
-export const metadata: Metadata = {
-  title: 'Hourly Charter | No Food for Lazy Man',
-  description: service.shortDescription,
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('serviceDetail.hourly.metadata');
+  return {
+    title: t('title'),
+    description: t('description'),
+  };
+}
 
-export default function HourlyPage() {
+export default async function HourlyPage() {
+  const t = await getTranslations('serviceDetail.hourly');
+  const detailT = await getTranslations('serviceDetail');
+
   return (
     <>
-      <PageHeader title={service.title} description={service.shortDescription} />
+      <PageHeader title={t('title')} description={t('description')} />
       <Section>
-        <p className="text-lg text-brand-navy/80 mb-8">{service.fullDescription}</p>
-        <h3 className="font-serif text-2xl font-bold text-brand-navy mb-4">What&apos;s Included</h3>
+        <p className="text-lg text-brand-navy/80 mb-8">{t('description')}</p>
+        <h3 className="font-serif text-2xl font-bold text-brand-navy mb-4">{detailT('included')}</h3>
         <ul className="list-disc list-inside space-y-2 text-brand-navy/80">
           {service.features.map((feature) => (
             <li key={feature}>{feature}</li>

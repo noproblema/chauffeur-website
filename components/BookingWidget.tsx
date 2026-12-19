@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useTranslations, useLocale } from 'next-intl';
 import { submitBooking } from '@/app/actions/booking';
 import { BookingFormData, BookingResult, passengerOptions, ServiceType } from '@/lib/booking';
 
@@ -19,6 +19,7 @@ const initialFormData: BookingFormData = {
 
 const BookingWidget: React.FC = () => {
   const t = useTranslations('booking');
+  const locale = useLocale();
   const [formData, setFormData] = useState<BookingFormData>(initialFormData);
   const [result, setResult] = useState<BookingResult | null>(null);
   const [pending, setPending] = useState(false);
@@ -37,7 +38,7 @@ const BookingWidget: React.FC = () => {
     setPending(true);
     setResult(null);
 
-    const response = await submitBooking(formData);
+    const response = await submitBooking(formData, locale as 'en' | 'pt');
     setResult(response);
     setPending(false);
 

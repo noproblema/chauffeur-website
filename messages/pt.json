@@ -14,7 +14,7 @@
   "hero": {
     "subtitle": "Das ruas de Maputo às praias de Bazaruto. Experimente transferências premium, safaris personalizados e passeios confiáveis."
   },
-  "services": {
+  "homeServices": {
     "title": "Experiências Memoráveis",
     "subtitle": "Transporte confiável da costa do Oceano Índico ao coração de Moçambique.",
     "airport": {
@@ -61,10 +61,19 @@
       "coach": "15+ (Autocarro)"
     },
     "success": "Obrigado! O seu pedido de reserva foi recebido e entraremos em contacto brevemente para confirmar.",
-    "error": "Não foi possível enviar o seu pedido. Por favor, tente novamente ou contacte-nos diretamente."
+    "error": "Não foi possível enviar o seu pedido. Por favor, tente novamente ou contacte-nos diretamente.",
+    "errors": {
+      "serviceType": "Por favor, selecione um tipo de serviço.",
+      "pickupLocation": "O local de recolha é obrigatório.",
+      "dropoffLocation": "O local de destino é obrigatório para este serviço.",
+      "dateTime": "Por favor, escolha uma data e hora futuras.",
+      "passengers": "Por favor, selecione o número de passageiros.",
+      "name": "Por favor, introduza o seu nome completo.",
+      "email": "Por favor, introduza um endereço de email válido.",
+      "phone": "Por favor, introduza um número de telefone válido."
+    }
   },
   "footer": {
-    "tagline": "Definindo o padrão no transporte terrestre confiável em Moçambique.",
     "description": "De Maputo ao Arquipélago de Bazaruto, proporcionamos experiências de viagem pontuais e premium.",
     "links": "Links Rápidos",
     "services": "Serviços",
@@ -75,5 +84,151 @@
     "english": "English",
     "portuguese": "Português",
     "switch": "Mudar idioma"
+  },
+  "fleet": {
+    "metadata": {
+      "title": "A Nossa Frota | No Food for Lazy Man",
+      "description": "Explore a nossa gama de sedans executivos, SUVs premium, carrinhas e autocarros confiáveis."
+    },
+    "title": "A Nossa Frota",
+    "subtitle": "Baseados em Tofo, Inhambane — um veículo para cada viagem em Moçambique.",
+    "capacity": "Passageiros",
+    "idealFor": "Ideal para"
+  },
+  "servicesPage": {
+    "metadata": {
+      "title": "Os Nossos Serviços | No Food for Lazy Man",
+      "description": "Transferências confiáveis, passeios, shuttles e serviços de charter por hora em Moçambique."
+    },
+    "title": "Os Nossos Serviços",
+    "subtitle": "Transporte terrestre confiável adaptado às suas necessidades."
+  },
+  "serviceDetail": {
+    "included": "O Que Inclui",
+    "transfers": {
+      "metadata": {
+        "title": "Transferências de Aeroporto | No Food for Lazy Man",
+        "description": "Recolhas facilitadas nos aeroportos de Maputo e Inhambane."
+      },
+      "title": "Transferências de Aeroporto",
+      "description": "Comece ou termine a sua viagem com uma transferência de aeroporto sem stress. Os nossos motoristas profissionais acompanham o seu voo e recebem-no à chegada, garantindo uma viagem tranquila até ao seu destino."
+    },
+    "tours": {
+      "metadata": {
+        "title": "Passeios Confiáveis | No Food for Lazy Man",
+        "description": "Passeios privativos guiados para locais históricos e maravilhas naturais."
+      },
+      "title": "Passeios Confiáveis",
+      "description": "Descubra Moçambique com um motorista local experiente. Das ruas vibrantes de Maputo às praias imaculadas de Bazaruto, criamos experiências de passeio inesquecíveis."
+    },
+    "shuttles": {
+      "metadata": {
+        "title": "Serviços de Shuttle | No Food for Lazy Man",
+        "description": "Logística confiável para eventos corporativos, casamentos e conferências de grande escala."
+      },
+      "title": "Serviços de Shuttle",
+      "description": "Transporte grupos de qualquer tamanho de forma segura e pontual. Os nossos serviços de shuttle são perfeitos para conferências, casamentos, eventos corporativos e celebrações privadas."
+    },
+    "hourly": {
+      "metadata": {
+        "title": "Charter por Hora | No Food for Lazy Man",
+        "description": "Um motorista e veículo dedicados à sua disposição pelo tempo que precisar."
+      },
+      "title": "Charter por Hora",
+      "description": "Precisa de um veículo disponível? O nosso serviço de charter por hora oferece-lhe um motorista e veículo dedicados para reuniões, recados ou viagens prolongadas pela cidade e arredores."
+    }
+  },
+  "about": {
+    "metadata": {
+      "title": "Sobre Nós | No Food for Lazy Man",
+      "description": "Conheça a No Food for Lazy Man e o nosso compromisso com o transporte terrestre confiável em Moçambique."
+    },
+    "title": "Sobre Nós",
+    "subtitle": "Transporte terrestre confiável, impulsionado por conhecimento local e genuíno cuidado.",
+    "paragraph1": "A No Food for Lazy Man foi fundada com uma crença simples: ir de um lado para o outro deve ser seguro, confortável e completamente livre de stress. Baseados em Tofo, Inhambane, crescemos até nos tornarmos um parceiro de transporte de confiança para visitantes, locais e empresas em todo o Moçambique.",
+    "paragraph2": "Os nossos motoristas conhecem as estradas, os atalhos e os tesouros escondidos da capital até à costa. Seja uma recolha no aeroporto, um passeio de um dia ou uma operação completa de shuttle corporativo, trazemos o mesmo padrão de pontualidade e profissionalismo a cada viagem.",
+    "paragraph3": "Orgulhamo-nos de ser uma empresa localmente owned que investe na nossa equipa e na nossa comunidade, porque o serviço confiável começa com pessoas que se importam.",
+    "contactTitle": "Contacto",
+    "phoneLabel": "Telefone",
+    "emailLabel": "Email",
+    "addressLabel": "Morada"
+  },
+  "book": {
+    "metadata": {
+      "title": "Reserve uma Viagem | No Food for Lazy Man",
+      "description": "Reserve a sua transferência confiável, passeio ou shuttle em Moçambique."
+    },
+    "title": "Reserve uma Viagem",
+    "subtitle": "Reserve a sua transferência, passeio ou shuttle em minutos."
+  },
+  "corporate": {
+    "metadata": {
+      "title": "Contas Corporativas | No Food for Lazy Man",
+      "description": "Soluções de transporte adaptadas para empresas, conferências e eventos em Moçambique."
+    },
+    "title": "Contas Corporativas",
+    "subtitle": "Soluções de transporte confiável para empresas, conferências e eventos.",
+    "paragraph1": "A No Food for Lazy Man colabora com empresas de todos os tamanhos para fornecer transporte terrestre de confiança. Desde shuttles diários para colaboradores até transferências VIP e logística para conferências, desenhamos soluções que se adaptam ao seu horário e orçamento.",
+    "benefitsTitle": "Benefícios",
+    "benefits": [
+      "Faturação mensal consolidada",
+      "Gestor de conta dedicado",
+      "Reserva e dispatch prioritários",
+      "Relatórios e tracking personalizados"
+    ],
+    "contactTitle": "Entre em Contacto",
+    "phoneLabel": "Telefone",
+    "emailLabel": "Email",
+    "addressLabel": "Morada"
+  },
+  "faq": {
+    "metadata": {
+      "title": "FAQs | No Food for Lazy Man",
+      "description": "Encontre respostas às perguntas frequentes sobre os nossos serviços de transporte."
+    },
+    "title": "Perguntas Frequentes",
+    "subtitle": "Tudo o que precisa de saber sobre reservar connosco."
+  },
+  "privacy": {
+    "metadata": {
+      "title": "Política de Privacidade | No Food for Lazy Man",
+      "description": "Leia a nossa política de privacidade para entender como tratamos os seus dados."
+    },
+    "title": "Política de Privacidade",
+    "subtitle": "Como tratamos a sua informação pessoal.",
+    "intro": "A No Food for Lazy Man respeita a sua privacidade. Esta política explica que informação recolhemos, como a utilizamos e como a mantemos segura.",
+    "collectTitle": "Informação Que Recolhemos",
+    "collectText": "Quando faz uma reserva ou nos contacta, podemos recolher o seu nome, número de telefone, endereço de email, locais de recolha e destino, datas de viagem e quaisquer pedidos especiais.",
+    "useTitle": "Como Utilizamos a Sua Informação",
+    "useText": "Utilizamos a sua informação exclusivamente para fornecer e melhorar os nossos serviços de transporte. Não vendemos nem partilhamos os seus dados com terceiros para fins de marketing.",
+    "securityTitle": "Segurança de Dados",
+    "securityText": "Tomamos medidas razoáveis para proteger os seus dados pessoais contra acesso ou divulgação não autorizados.",
+    "questions": "Se tiver alguma questão sobre esta política de privacidade, por favor contacte-nos para info@nofodlzy.co.mz."
+  },
+  "terms": {
+    "metadata": {
+      "title": "Termos de Serviço | No Food for Lazy Man",
+      "description": "Leia os nossos termos de serviço antes de reservar uma viagem."
+    },
+    "title": "Termos de Serviço",
+    "subtitle": "As regras e diretrizes para utilizar os nossos serviços.",
+    "intro": "Ao reservar um serviço com a No Food for Lazy Man, concorda com os seguintes termos e condições.",
+    "bookingsTitle": "Reservas",
+    "bookingsText": "Todas as reservas estão sujeitas a disponibilidade. Recomendamos reservar com antecedência, especialmente durante a época alta.",
+    "cancellationsTitle": "Cancelamentos",
+    "cancellationsText": "Cancelamentos feitos com pelo menos 24 horas antes da hora de recolha agendada são elegíveis para reembolso total. Cancelamentos dentro de 24 horas podem estar sujeitos a uma taxa de cancelamento.",
+    "liabilityTitle": "Responsabilidade",
+    "liabilityText": "A No Food for Lazy Man está empenhada em prestar um serviço seguro e confiável. Não somos responsáveis por atrasos causados por trânsito, condições meteorológicas ou outras circunstâncias além do nosso controlo.",
+    "changesTitle": "Alterações aos Termos",
+    "changesText": "Podemos atualizar estes termos periodicamente. A utilização continuada dos nossos serviços constitui aceitação dos termos atualizados."
+  },
+  "notFound": {
+    "title": "Página Não Encontrada",
+    "description": "A página que procura não existe ou foi movida.",
+    "button": "Voltar ao Início"
+  },
+  "common": {
+    "learnMore": "Saber Mais",
+    "bookNow": "Reserve Agora"
   }
 }
