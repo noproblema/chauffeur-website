@@ -93,7 +93,33 @@
     "title": "Our Fleet",
     "subtitle": "Based in Tofo, Inhambane — a vehicle for every journey across Mozambique.",
     "capacity": "Passengers",
-    "idealFor": "Ideal for"
+    "idealFor": "Ideal for",
+    "vehicles": {
+      "sedan": {
+        "name": "Executive Sedan",
+        "capacity": "1–3 passengers",
+        "description": "Comfortable and discreet sedans for business travel and airport transfers.",
+        "idealFor": "Airport transfers, business meetings"
+      },
+      "suv": {
+        "name": "Premium SUV",
+        "capacity": "4–6 passengers",
+        "description": "Spacious SUVs equipped for city roads and rougher terrain alike.",
+        "idealFor": "Reliable tours, family trips"
+      },
+      "van": {
+        "name": "Minivan",
+        "capacity": "7–14 passengers",
+        "description": "Roomy minivans perfect for small groups and event shuttles.",
+        "idealFor": "Group shuttles, corporate events"
+      },
+      "coach": {
+        "name": "Reliable Coach",
+        "capacity": "15+ passengers",
+        "description": "Large coaches for conferences, weddings, and large-scale movement.",
+        "idealFor": "Conferences, weddings, large groups"
+      }
+    }
   },
   "servicesPage": {
     "metadata": {

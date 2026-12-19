@@ -93,7 +93,33 @@
     "title": "A Nossa Frota",
     "subtitle": "Baseados em Tofo, Inhambane — um veículo para cada viagem em Moçambique.",
     "capacity": "Passageiros",
-    "idealFor": "Ideal para"
+    "idealFor": "Ideal para",
+    "vehicles": {
+      "sedan": {
+        "name": "Sedan Executivo",
+        "capacity": "1–3 passageiros",
+        "description": "Sedans confortáveis e discretos para viagens de negócios e transferências de aeroporto.",
+        "idealFor": "Transferências de aeroporto, reuniões de negócios"
+      },
+      "suv": {
+        "name": "SUV Premium",
+        "capacity": "4–6 passageiros",
+        "description": "SUVs espaçosos equipados para estradas urbanas e terrenos mais difíceis.",
+        "idealFor": "Passeios confiáveis, viagens em família"
+      },
+      "van": {
+        "name": "Carrinha",
+        "capacity": "7–14 passageiros",
+        "description": "Carrinhas espaçosas perfeitas para grupos pequenos e shuttles de eventos.",
+        "idealFor": "Shuttles para grupos, eventos corporativos"
+      },
+      "coach": {
+        "name": "Autocarro Confiável",
+        "capacity": "15+ passageiros",
+        "description": "Autocarros grandes para conferências, casamentos e movimentação de grande escala.",
+        "idealFor": "Conferências, casamentos, grupos grandes"
+      }
+    }
   },
   "servicesPage": {
     "metadata": {
