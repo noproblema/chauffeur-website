@@ -10,6 +10,10 @@ export type BookingFormData = {
   email: string;
   phone: string;
   notes: string;
+  routeId?: string;
+  tourId?: string;
+  shuttleRouteId?: string;
+  hourlyHours?: string;
 };
 
 export type BookingResult = {
@@ -20,9 +24,9 @@ export type BookingResult = {
 };
 
 export const passengerOptions = [
-  '1-3 (Sedan)',
-  '4-6 (SUV)',
-  '7-14 (Van)',
+  '1–3 (Sedan)',
+  '4–6 (SUV)',
+  '7–14 (Van)',
   '15+ (Coach)',
 ];
 
@@ -39,14 +43,6 @@ export async function validateBooking(
 
   if (!data.serviceType) {
     errors.serviceType = bookingMessages.serviceType;
-  }
-
-  if (!data.pickupLocation.trim() || data.pickupLocation.trim().length < 2) {
-    errors.pickupLocation = bookingMessages.pickupLocation;
-  }
-
-  if ((data.serviceType === 'transfer' || data.serviceType === 'tour') && !data.dropoffLocation.trim()) {
-    errors.dropoffLocation = bookingMessages.dropoffLocation;
   }
 
   if (!data.dateTime) {

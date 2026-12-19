@@ -46,6 +46,13 @@
     "phone": "Telefone",
     "notes": "Notas Adicionais",
     "notesPlaceholder": "Número de voo, pedidos especiais, etc.",
+    "route": "Rota",
+    "selectRoute": "Selecione uma rota",
+    "tour": "Passeio",
+    "selectTour": "Selecione um passeio",
+    "shuttleRoute": "Rota de Shuttle",
+    "selectShuttle": "Selecione uma rota de shuttle",
+    "hours": "Horas",
     "submit": "Pedir Orçamento",
     "submitting": "A enviar...",
     "options": {

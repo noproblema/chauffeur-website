@@ -20,6 +20,10 @@ export async function submitBooking(
   if (endpoint) {
     const formData = {
       serviceType: data.serviceType,
+      routeId: data.routeId,
+      tourId: data.tourId,
+      shuttleRouteId: data.shuttleRouteId,
+      hourlyHours: data.hourlyHours,
       pickupLocation: data.pickupLocation,
       dropoffLocation: data.dropoffLocation,
       dateTime: data.dateTime,

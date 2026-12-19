@@ -4,6 +4,27 @@ import React, { useState } from 'react';
 import { useTranslations, useLocale } from 'next-intl';
 import { submitBooking } from '@/app/actions/booking';
 import { BookingFormData, BookingResult, passengerOptions, ServiceType } from '@/lib/booking';
+import {
+  charterRate as staticCharterRate,
+  fixedRoutes as staticFixedRoutes,
+  shuttleRoutes as staticShuttleRoutes,
+  tours as staticTours,
+  CharterRate,
+  FixedRoute,
+  Tour,
+  ShuttleRoute,
+} from '@/lib/services';
+
+type BookingWidgetServices = {
+  fixedRoutes: FixedRoute[];
+  tours: Tour[];
+  shuttleRoutes: ShuttleRoute[];
+  charterRate: CharterRate;
+};
+
+type BookingWidgetProps = {
+  services?: BookingWidgetServices;
+};
 
 const initialFormData: BookingFormData = {
   serviceType: 'transfer',
@@ -15,11 +36,21 @@ const initialFormData: BookingFormData = {
   email: '',
   phone: '',
   notes: '',
+  routeId: '',
+  tourId: '',
+  shuttleRouteId: '',
+  hourlyHours: '',
 };
 
-const BookingWidget: React.FC = () => {
+const BookingWidget: React.FC<BookingWidgetProps> = ({ services }) => {
   const t = useTranslations('booking');
-  const locale = useLocale();
+  const locale = useLocale() as 'en' | 'pt';
+  const { fixedRoutes, tours, shuttleRoutes, charterRate } = services ?? {
+    fixedRoutes: staticFixedRoutes,
+    tours: staticTours,
+    shuttleRoutes: staticShuttleRoutes,
+    charterRate: staticCharterRate,
+  };
   const [formData, setFormData] = useState<BookingFormData>(initialFormData);
   const [result, setResult] = useState<BookingResult | null>(null);
   const [pending, setPending] = useState(false);
@@ -33,12 +64,13 @@ const BookingWidget: React.FC = () => {
     }
   };
 
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setPending(true);
     setResult(null);
 
-    const response = await submitBooking(formData, locale as 'en' | 'pt');
+    const response = await submitBooking(formData, locale);
     setResult(response);
     setPending(false);
 
@@ -47,7 +79,115 @@ const BookingWidget: React.FC = () => {
     }
   };
 
-  const needsDropoff = formData.serviceType === 'transfer' || formData.serviceType === 'tour';
+  const renderServiceSpecificFields = () => {
+    switch (formData.serviceType) {
+      case 'transfer':
+        return (
+          <div className="col-span-1 md:col-span-2 lg:col-span-4">
+            <label className="block text-xs font-bold text-brand-gold uppercase tracking-wide mb-1">
+              {t('route')}
+            </label>
+            <select
+              value={formData.routeId}
+              onChange={(e) => {
+                const value = e.target.value;
+                const route = fixedRoutes.find((r) => r.id === value);
+                setFormData((prev) => ({
+                  ...prev,
+                  routeId: value,
+                  pickupLocation: route ? route.pickup[locale] : prev.pickupLocation,
+                  dropoffLocation: route ? route.dropoff[locale] : prev.dropoffLocation,
+                }));
+              }}
+              className={`w-full bg-slate-800 border ${result?.errors?.routeId ? 'border-red-500' : 'border-slate-600'} text-white py-3 px-4 rounded focus:outline-none focus:border-brand-gold transition-colors`}
+            >
+              <option value="">{t('selectRoute')}</option>
+              {fixedRoutes.map((route) => (
+                <option key={route.id} value={route.id}>
+                  {route.pickup[locale]} → {route.dropoff[locale]} ({route.price} {route.currency})
+                </option>
+              ))}
+            </select>
+          </div>
+        );
+      case 'tour':
+        return (
+          <div className="col-span-1 md:col-span-2 lg:col-span-4">
+            <label className="block text-xs font-bold text-brand-gold uppercase tracking-wide mb-1">
+              {t('tour')}
+            </label>
+            <select
+              value={formData.tourId}
+              onChange={(e) => {
+                const value = e.target.value;
+                const tour = tours.find((t) => t.id === value);
+                setFormData((prev) => ({
+                  ...prev,
+                  tourId: value,
+                  pickupLocation: tour ? tour.name[locale] : prev.pickupLocation,
+                  dropoffLocation: '',
+                }));
+              }}
+              className={`w-full bg-slate-800 border ${result?.errors?.tourId ? 'border-red-500' : 'border-slate-600'} text-white py-3 px-4 rounded focus:outline-none focus:border-brand-gold transition-colors`}
+            >
+              <option value="">{t('selectTour')}</option>
+              {tours.map((tour) => (
+                <option key={tour.id} value={tour.id}>
+                  {tour.name[locale]} — {tour.duration[locale]} ({tour.price} {tour.currency})
+                </option>
+              ))}
+            </select>
+          </div>
+        );
+      case 'shuttle':
+        return (
+          <div className="col-span-1 md:col-span-2 lg:col-span-4">
+            <label className="block text-xs font-bold text-brand-gold uppercase tracking-wide mb-1">
+              {t('shuttleRoute')}
+            </label>
+            <select
+              value={formData.shuttleRouteId}
+              onChange={(e) => {
+                const value = e.target.value;
+                const shuttle = shuttleRoutes.find((s) => s.id === value);
+                setFormData((prev) => ({
+                  ...prev,
+                  shuttleRouteId: value,
+                  pickupLocation: shuttle ? shuttle.name[locale] : prev.pickupLocation,
+                  dropoffLocation: '',
+                }));
+              }}
+              className={`w-full bg-slate-800 border ${result?.errors?.shuttleRouteId ? 'border-red-500' : 'border-slate-600'} text-white py-3 px-4 rounded focus:outline-none focus:border-brand-gold transition-colors`}
+            >
+              <option value="">{t('selectShuttle')}</option>
+              {shuttleRoutes.map((route) => (
+                <option key={route.id} value={route.id}>
+                  {route.name[locale]} — {route.schedule[locale]} ({route.price} {route.currency})
+                </option>
+              ))}
+            </select>
+          </div>
+        );
+      case 'hourly':
+        return (
+          <div className="col-span-1">
+            <label className="block text-xs font-bold text-brand-gold uppercase tracking-wide mb-1">
+              {t('hours')}
+            </label>
+            <input
+              type="number"
+              min={charterRate.minimumHours}
+              value={formData.hourlyHours}
+              onChange={(e) => updateField('hourlyHours', e.target.value)}
+              placeholder={`Min ${charterRate.minimumHours}`}
+              className={`w-full bg-slate-800 border ${result?.errors?.hourlyHours ? 'border-red-500' : 'border-slate-600'} text-white py-3 px-4 rounded focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-500`}
+            />
+          </div>
+        );
+      default:
+        return null;
+    }
+  };
 
   return (
     <div className="bg-slate-900 rounded-lg shadow-2xl p-6 max-w-5xl mx-auto -mt-20 relative z-10 border border-slate-700">
@@ -73,40 +213,7 @@ const BookingWidget: React.FC = () => {
             )}
           </div>
 
-          <div className="col-span-1">
-            <label htmlFor="pickup-location" className="block text-xs font-bold text-brand-gold uppercase tracking-wide mb-1">
-              {t('pickup')}
-            </label>
-            <input
-              id="pickup-location"
-              type="text"
-              value={formData.pickupLocation}
-              onChange={(e) => updateField('pickupLocation', e.target.value)}
-              placeholder="Airport or Address"
-              className={`w-full bg-slate-800 border ${result?.errors?.pickupLocation ? 'border-red-500' : 'border-slate-600'} text-white py-3 px-4 rounded focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-500`}
-            />
-            {result?.errors?.pickupLocation && (
-              <p className="text-red-400 text-xs mt-1">{result.errors.pickupLocation}</p>
-            )}
-          </div>
-
-          <div className="col-span-1">
-            <label htmlFor="dropoff-location" className="block text-xs font-bold text-brand-gold uppercase tracking-wide mb-1">
-              {t('dropoff')}
-            </label>
-            <input
-              id="dropoff-location"
-              type="text"
-              value={formData.dropoffLocation}
-              onChange={(e) => updateField('dropoffLocation', e.target.value)}
-              placeholder={needsDropoff ? 'Airport or Address' : 'Optional'}
-              disabled={!needsDropoff}
-              className={`w-full bg-slate-800 border ${result?.errors?.dropoffLocation ? 'border-red-500' : 'border-slate-600'} ${needsDropoff ? 'text-white' : 'text-gray-400'} py-3 px-4 rounded focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-500 disabled:opacity-50 disabled:cursor-not-allowed`}
-            />
-            {result?.errors?.dropoffLocation && (
-              <p className="text-red-400 text-xs mt-1">{result.errors.dropoffLocation}</p>
-            )}
-          </div>
+          {renderServiceSpecificFields()}
 
           <div className="col-span-1">
             <label htmlFor="date-time" className="block text-xs font-bold text-brand-gold uppercase tracking-wide mb-1">
@@ -145,6 +252,37 @@ const BookingWidget: React.FC = () => {
               <p className="text-red-400 text-xs mt-1">{result.errors.passengers}</p>
             )}
           </div>
+
+          {formData.serviceType === 'hourly' && (
+            <>
+              <div className="col-span-1">
+                <label htmlFor="pickup-location" className="block text-xs font-bold text-brand-gold uppercase tracking-wide mb-1">
+                  {t('pickup')}
+                </label>
+                <input
+                  id="pickup-location"
+                  type="text"
+                  value={formData.pickupLocation}
+                  onChange={(e) => updateField('pickupLocation', e.target.value)}
+                  placeholder="Airport or Address"
+                  className={`w-full bg-slate-800 border ${result?.errors?.pickupLocation ? 'border-red-500' : 'border-slate-600'} text-white py-3 px-4 rounded focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-500`}
+                />
+              </div>
+              <div className="col-span-1">
+                <label htmlFor="dropoff-location" className="block text-xs font-bold text-brand-gold uppercase tracking-wide mb-1">
+                  {t('dropoff')}
+                </label>
+                <input
+                  id="dropoff-location"
+                  type="text"
+                  value={formData.dropoffLocation}
+                  onChange={(e) => updateField('dropoffLocation', e.target.value)}
+                  placeholder="Airport or Address"
+                  className={`w-full bg-slate-800 border ${result?.errors?.dropoffLocation ? 'border-red-500' : 'border-slate-600'} text-white py-3 px-4 rounded focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-500`}
+                />
+              </div>
+            </>
+          )}
 
           <div className="col-span-1">
             <label htmlFor="name" className="block text-xs font-bold text-brand-gold uppercase tracking-wide mb-1">

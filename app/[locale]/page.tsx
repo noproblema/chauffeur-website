@@ -2,9 +2,11 @@ import Image from 'next/image';
 import { getTranslations } from 'next-intl/server';
 import BookingWidget from '@/components/BookingWidget';
 import ServiceCard from '@/components/ServiceCard';
+import { getServices } from '@/lib/services.server';
 import { Plane, Map, Sun, Users } from 'lucide-react';
 
 export default async function Home() {
+  const services = await getServices();
   const t = await getTranslations();
 
   return (
@@ -37,7 +39,7 @@ export default async function Home() {
 
       {/* Booking Widget - Now with a white background to pop against the sand page color */}
       <div className="px-4 pb-20">
-        <BookingWidget />
+        <BookingWidget services={services} />
       </div>
 
       {/* Services Grid */}

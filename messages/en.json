@@ -46,6 +46,13 @@
     "phone": "Phone",
     "notes": "Additional Notes",
     "notesPlaceholder": "Flight number, special requests, etc.",
+    "route": "Route",
+    "selectRoute": "Select a route",
+    "tour": "Tour",
+    "selectTour": "Select a tour",
+    "shuttleRoute": "Shuttle Route",
+    "selectShuttle": "Select a shuttle route",
+    "hours": "Hours",
     "submit": "Get Instant Quote",
     "submitting": "Submitting...",
     "options": {
