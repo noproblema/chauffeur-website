@@ -69,13 +69,13 @@ const Navbar: React.FC = () => {
                 {t('bookNow')}
               </Link>
 
-              <Link
+              <a
                 href={otherLocaleHref}
                 className="text-sm font-semibold text-brand-navy hover:text-brand-red transition-colors uppercase tracking-wide"
                 aria-label={`Switch to ${otherLocale === 'en' ? 'English' : 'Português'}`}
               >
                 {otherLocale === 'en' ? 'EN' : 'PT'}
-              </Link>
+              </a>
             </div>
           </div>
 
@@ -118,13 +118,13 @@ const Navbar: React.FC = () => {
               {t('bookNow')}
             </Link>
             <div className="pt-2 flex justify-center">
-              <Link
+              <a
                 href={otherLocaleHref}
                 className="text-sm font-semibold text-brand-navy hover:text-brand-red transition-colors uppercase tracking-wide"
                 onClick={() => setIsOpen(false)}
               >
                 {otherLocale === 'en' ? 'English' : 'Português'}
-              </Link>
+              </a>
             </div>
           </div>
         </div>
