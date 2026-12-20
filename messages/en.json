@@ -85,7 +85,18 @@
     "links": "Quick Links",
     "services": "Services",
     "contact": "Contact Dispatch",
-    "rights": "All Rights Reserved."
+    "rights": "All Rights Reserved.",
+    "linkHome": "Home",
+    "linkFleet": "Our Fleet",
+    "linkAbout": "About Us",
+    "linkAirportTransfers": "Airport Transfers",
+    "linkTouristTours": "Tourist Tours",
+    "linkHourlyCharter": "Hourly Charter",
+    "linkBookRide": "Book a Ride",
+    "linkCorporate": "Corporate Accounts",
+    "linkFAQs": "FAQs",
+    "linkPrivacy": "Privacy Policy",
+    "linkTerms": "Terms of Service"
   },
   "language": {
     "english": "English",

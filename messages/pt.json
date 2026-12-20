@@ -85,7 +85,18 @@
     "links": "Links Rápidos",
     "services": "Serviços",
     "contact": "Contactar Dispatch",
-    "rights": "Todos os Direitos Reservados."
+    "rights": "Todos os Direitos Reservados.",
+    "linkHome": "Início",
+    "linkFleet": "A Nossa Frota",
+    "linkAbout": "Sobre Nós",
+    "linkAirportTransfers": "Transferências de Aeroporto",
+    "linkTouristTours": "Passeios Turísticos",
+    "linkHourlyCharter": "Charter por Hora",
+    "linkBookRide": "Reserve uma Viagem",
+    "linkCorporate": "Contas Corporativas",
+    "linkFAQs": "FAQs",
+    "linkPrivacy": "Política de Privacidade",
+    "linkTerms": "Termos de Serviço"
   },
   "language": {
     "english": "English",

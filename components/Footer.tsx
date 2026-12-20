@@ -9,24 +9,24 @@ const Footer: React.FC = () => {
 
   const quickLinks = [
     { name: t('links'), href: '#' }, // Section header, not a link
-    { name: 'Home', href: '/' },
-    { name: 'Our Fleet', href: '/fleet' },
-    { name: 'About Us', href: '/about' },
+    { name: t('linkHome'), href: '/' },
+    { name: t('linkFleet'), href: '/fleet' },
+    { name: t('linkAbout'), href: '/about' },
   ];
 
   const serviceLinks = [
     { name: t('services'), href: '#' }, // Section header, not a link
-    { name: 'Airport Transfers', href: '/services/transfers' },
-    { name: 'Tourist Tours', href: '/services/tours' },
-    { name: 'Hourly Charter', href: '/services/hourly' },
+    { name: t('linkAirportTransfers'), href: '/services/transfers' },
+    { name: t('linkTouristTours'), href: '/services/tours' },
+    { name: t('linkHourlyCharter'), href: '/services/hourly' },
   ];
 
   const legalLinks = [
-    { name: 'Book a Ride', href: '/book' },
-    { name: 'Corporate Accounts', href: '/corporate' },
-    { name: 'FAQs', href: '/faq' },
-    { name: 'Privacy Policy', href: '/privacy' },
-    { name: 'Terms of Service', href: '/terms' },
+    { name: t('linkBookRide'), href: '/book' },
+    { name: t('linkCorporate'), href: '/corporate' },
+    { name: t('linkFAQs'), href: '/faq' },
+    { name: t('linkPrivacy'), href: '/privacy' },
+    { name: t('linkTerms'), href: '/terms' },
   ];
 
   return (
