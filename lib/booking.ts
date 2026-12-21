@@ -1,3 +1,5 @@
+import { getLocaleMessages, getMessageSection } from './messages';
+
 export type ServiceType = 'transfer' | 'hourly' | 'tour' | 'shuttle';
 
 export type BookingFormData = {
@@ -36,39 +38,39 @@ export async function validateBooking(
   data: BookingFormData,
   locale: 'en' | 'pt' = 'en'
 ): Promise<BookingResult> {
-  const messages = (await import(`@/messages/${locale}.json`)).default as Record<string, unknown>;
-  const bookingMessages = ((messages.booking as Record<string, unknown>)?.errors as Record<string, string>) || {};
-  const bookingRoot = (messages.booking as Record<string, string>) || {};
+  const messages = await getLocaleMessages(locale);
+  const errorMessages = getMessageSection(messages, 'booking', 'errors');
+  const bookingRoot = getMessageSection(messages, 'booking');
   const errors: Partial<Record<keyof BookingFormData, string>> = {};
 
   if (!data.serviceType) {
-    errors.serviceType = bookingMessages.serviceType;
+    errors.serviceType = errorMessages.serviceType;
   }
 
   if (!data.dateTime) {
-    errors.dateTime = bookingMessages.dateTime;
+    errors.dateTime = errorMessages.dateTime;
   } else {
     const selected = new Date(data.dateTime);
     const now = new Date();
     if (selected < now) {
-      errors.dateTime = bookingMessages.dateTime;
+      errors.dateTime = errorMessages.dateTime;
     }
   }
 
   if (!data.passengers) {
-    errors.passengers = bookingMessages.passengers;
+    errors.passengers = errorMessages.passengers;
   }
 
   if (!data.name.trim() || data.name.trim().length < 2) {
-    errors.name = bookingMessages.name;
+    errors.name = errorMessages.name;
   }
 
   if (!data.email.trim() || !emailRegex.test(data.email)) {
-    errors.email = bookingMessages.email;
+    errors.email = errorMessages.email;
   }
 
   if (!data.phone.trim() || data.phone.trim().length < 8) {
-    errors.phone = bookingMessages.phone;
+    errors.phone = errorMessages.phone;
   }
 
   if (Object.keys(errors).length > 0) {

@@ -1,29 +1,19 @@
-'use client';
-
 import React, { useState } from 'react';
 import { useTranslations, useLocale } from 'next-intl';
 import { submitBooking } from '@/app/actions/booking';
-import { BookingFormData, BookingResult, passengerOptions, ServiceType } from '@/lib/booking';
 import {
-  charterRate as staticCharterRate,
-  fixedRoutes as staticFixedRoutes,
-  shuttleRoutes as staticShuttleRoutes,
-  tours as staticTours,
-  CharterRate,
-  FixedRoute,
-  Tour,
-  ShuttleRoute,
-} from '@/lib/services';
+  BookingFormData,
+  BookingResult,
+  passengerOptions,
+  ServiceType,
+} from '@/lib/booking';
+import { staticServices, type ServicesData } from '@/lib/services.server';
+import { routing } from '@/i18n/routing';
 
-type BookingWidgetServices = {
-  fixedRoutes: FixedRoute[];
-  tours: Tour[];
-  shuttleRoutes: ShuttleRoute[];
-  charterRate: CharterRate;
-};
+type Locale = (typeof routing.locales)[number];
 
 type BookingWidgetProps = {
-  services?: BookingWidgetServices;
+  services?: ServicesData;
 };
 
 const initialFormData: BookingFormData = {
@@ -42,18 +32,28 @@ const initialFormData: BookingFormData = {
   hourlyHours: '',
 };
 
+/** Shared class strings so every field stays visually consistent. */
+const labelClass =
+  'block text-xs font-bold text-brand-gold uppercase tracking-wide mb-1';
+const inputBaseClass =
+  'w-full bg-slate-800 border text-white py-3 px-4 rounded focus:outline-none focus:border-brand-gold transition-colors';
+const errorTextClass = 'text-red-400 text-xs mt-1';
+
+function fieldClass(hasError: boolean, extra = '') {
+  return `${inputBaseClass} ${hasError ? 'border-red-500' : 'border-slate-600'} ${extra}`.trim();
+}
+
 const BookingWidget: React.FC<BookingWidgetProps> = ({ services }) => {
   const t = useTranslations('booking');
-  const locale = useLocale() as 'en' | 'pt';
-  const { fixedRoutes, tours, shuttleRoutes, charterRate } = services ?? {
-    fixedRoutes: staticFixedRoutes,
-    tours: staticTours,
-    shuttleRoutes: staticShuttleRoutes,
-    charterRate: staticCharterRate,
-  };
+  const locale = useLocale() as Locale;
+  const { fixedRoutes, tours, shuttleRoutes, charterRate } =
+    services ?? staticServices;
   const [formData, setFormData] = useState<BookingFormData>(initialFormData);
   const [result, setResult] = useState<BookingResult | null>(null);
   const [pending, setPending] = useState(false);
+
+  const hasError = (field: keyof BookingFormData) =>
+    Boolean(result?.errors?.[field]);
 
   const updateField = (field: keyof BookingFormData, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
@@ -64,18 +64,24 @@ const BookingWidget: React.FC<BookingWidgetProps> = ({ services }) => {
     }
   };
 
+  /** Update the form together with the fields derived from a selection. */
+  const selectService = (patch: Partial<BookingFormData>) => {
+    setFormData((prev) => ({ ...prev, ...patch }));
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setPending(true);
     setResult(null);
 
-    const response = await submitBooking(formData, locale);
-    setResult(response);
-    setPending(false);
-
-    if (response.success) {
-      setFormData(initialFormData);
+    try {
+      const response = await submitBooking(formData, locale);
+      setResult(response);
+      if (response.success) {
+        setFormData(initialFormData);
+      }
+    } finally {
+      setPending(false);
     }
   };
 
@@ -84,27 +90,25 @@ const BookingWidget: React.FC<BookingWidgetProps> = ({ services }) => {
       case 'transfer':
         return (
           <div className="col-span-1 md:col-span-2 lg:col-span-4">
-            <label className="block text-xs font-bold text-brand-gold uppercase tracking-wide mb-1">
-              {t('route')}
-            </label>
+            <label className={labelClass}>{t('route')}</label>
             <select
               value={formData.routeId}
               onChange={(e) => {
                 const value = e.target.value;
                 const route = fixedRoutes.find((r) => r.id === value);
-                setFormData((prev) => ({
-                  ...prev,
+                selectService({
                   routeId: value,
-                  pickupLocation: route ? route.pickup[locale] : prev.pickupLocation,
-                  dropoffLocation: route ? route.dropoff[locale] : prev.dropoffLocation,
-                }));
+                  pickupLocation: route ? route.pickup[locale] : formData.pickupLocation,
+                  dropoffLocation: route ? route.dropoff[locale] : formData.dropoffLocation,
+                });
               }}
-              className={`w-full bg-slate-800 border ${result?.errors?.routeId ? 'border-red-500' : 'border-slate-600'} text-white py-3 px-4 rounded focus:outline-none focus:border-brand-gold transition-colors`}
+              className={fieldClass(hasError('routeId'))}
             >
               <option value="">{t('selectRoute')}</option>
               {fixedRoutes.map((route) => (
                 <option key={route.id} value={route.id}>
-                  {route.pickup[locale]} → {route.dropoff[locale]} ({route.price} {route.currency})
+                  {route.pickup[locale]} → {route.dropoff[locale]} ({route.price}{' '}
+                  {route.currency})
                 </option>
               ))}
             </select>
@@ -113,27 +117,25 @@ const BookingWidget: React.FC<BookingWidgetProps> = ({ services }) => {
       case 'tour':
         return (
           <div className="col-span-1 md:col-span-2 lg:col-span-4">
-            <label className="block text-xs font-bold text-brand-gold uppercase tracking-wide mb-1">
-              {t('tour')}
-            </label>
+            <label className={labelClass}>{t('tour')}</label>
             <select
               value={formData.tourId}
               onChange={(e) => {
                 const value = e.target.value;
-                const tour = tours.find((t) => t.id === value);
-                setFormData((prev) => ({
-                  ...prev,
+                const tour = tours.find((item) => item.id === value);
+                selectService({
                   tourId: value,
-                  pickupLocation: tour ? tour.name[locale] : prev.pickupLocation,
+                  pickupLocation: tour ? tour.name[locale] : formData.pickupLocation,
                   dropoffLocation: '',
-                }));
+                });
               }}
-              className={`w-full bg-slate-800 border ${result?.errors?.tourId ? 'border-red-500' : 'border-slate-600'} text-white py-3 px-4 rounded focus:outline-none focus:border-brand-gold transition-colors`}
+              className={fieldClass(hasError('tourId'))}
             >
               <option value="">{t('selectTour')}</option>
               {tours.map((tour) => (
                 <option key={tour.id} value={tour.id}>
-                  {tour.name[locale]} — {tour.duration[locale]} ({tour.price} {tour.currency})
+                  {tour.name[locale]} — {tour.duration[locale]} ({tour.price}{' '}
+                  {tour.currency})
                 </option>
               ))}
             </select>
@@ -142,27 +144,27 @@ const BookingWidget: React.FC<BookingWidgetProps> = ({ services }) => {
       case 'shuttle':
         return (
           <div className="col-span-1 md:col-span-2 lg:col-span-4">
-            <label className="block text-xs font-bold text-brand-gold uppercase tracking-wide mb-1">
-              {t('shuttleRoute')}
-            </label>
+            <label className={labelClass}>{t('shuttleRoute')}</label>
             <select
               value={formData.shuttleRouteId}
               onChange={(e) => {
                 const value = e.target.value;
                 const shuttle = shuttleRoutes.find((s) => s.id === value);
-                setFormData((prev) => ({
-                  ...prev,
+                selectService({
                   shuttleRouteId: value,
-                  pickupLocation: shuttle ? shuttle.name[locale] : prev.pickupLocation,
+                  pickupLocation: shuttle
+                    ? shuttle.name[locale]
+                    : formData.pickupLocation,
                   dropoffLocation: '',
-                }));
+                });
               }}
-              className={`w-full bg-slate-800 border ${result?.errors?.shuttleRouteId ? 'border-red-500' : 'border-slate-600'} text-white py-3 px-4 rounded focus:outline-none focus:border-brand-gold transition-colors`}
+              className={fieldClass(hasError('shuttleRouteId'))}
             >
               <option value="">{t('selectShuttle')}</option>
               {shuttleRoutes.map((route) => (
                 <option key={route.id} value={route.id}>
-                  {route.name[locale]} — {route.schedule[locale]} ({route.price} {route.currency})
+                  {route.name[locale]} — {route.schedule[locale]} ({route.price}{' '}
+                  {route.currency})
                 </option>
               ))}
             </select>
@@ -171,16 +173,14 @@ const BookingWidget: React.FC<BookingWidgetProps> = ({ services }) => {
       case 'hourly':
         return (
           <div className="col-span-1">
-            <label className="block text-xs font-bold text-brand-gold uppercase tracking-wide mb-1">
-              {t('hours')}
-            </label>
+            <label className={labelClass}>{t('hours')}</label>
             <input
               type="number"
               min={charterRate.minimumHours}
               value={formData.hourlyHours}
               onChange={(e) => updateField('hourlyHours', e.target.value)}
               placeholder={`Min ${charterRate.minimumHours}`}
-              className={`w-full bg-slate-800 border ${result?.errors?.hourlyHours ? 'border-red-500' : 'border-slate-600'} text-white py-3 px-4 rounded focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-500`}
+              className={fieldClass(hasError('hourlyHours'), 'placeholder-gray-500')}
             />
           </div>
         );
@@ -189,19 +189,45 @@ const BookingWidget: React.FC<BookingWidgetProps> = ({ services }) => {
     }
   };
 
+  const renderTextField = (
+    id: string,
+    label: string,
+    field: keyof BookingFormData,
+    options: { type?: string; placeholder?: string } = {}
+  ) => (
+    <div className="col-span-1">
+      <label htmlFor={id} className={labelClass}>
+        {label}
+      </label>
+      <input
+        id={id}
+        type={options.type ?? 'text'}
+        value={formData[field] as string}
+        onChange={(e) => updateField(field, e.target.value)}
+        placeholder={options.placeholder}
+        className={fieldClass(hasError(field), 'placeholder-gray-500')}
+      />
+      {result?.errors?.[field] && (
+        <p className={errorTextClass}>{result.errors[field]}</p>
+      )}
+    </div>
+  );
+
   return (
     <div className="bg-slate-900 rounded-lg shadow-2xl p-6 max-w-5xl mx-auto -mt-20 relative z-10 border border-slate-700">
       <form onSubmit={handleSubmit}>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="col-span-1">
-            <label htmlFor="service-type" className="block text-xs font-bold text-brand-gold uppercase tracking-wide mb-1">
+            <label htmlFor="service-type" className={labelClass}>
               {t('serviceType')}
             </label>
             <select
               id="service-type"
               value={formData.serviceType}
-              onChange={(e) => updateField('serviceType', e.target.value as ServiceType)}
-              className={`w-full bg-slate-800 border ${result?.errors?.serviceType ? 'border-red-500' : 'border-slate-600'} text-white py-3 px-4 rounded focus:outline-none focus:border-brand-gold transition-colors`}
+              onChange={(e) =>
+                updateField('serviceType', e.target.value as ServiceType)
+              }
+              className={fieldClass(hasError('serviceType'))}
             >
               <option value="transfer">{t('options.transfer')}</option>
               <option value="hourly">{t('options.hourly')}</option>
@@ -209,14 +235,14 @@ const BookingWidget: React.FC<BookingWidgetProps> = ({ services }) => {
               <option value="shuttle">{t('options.shuttle')}</option>
             </select>
             {result?.errors?.serviceType && (
-              <p className="text-red-400 text-xs mt-1">{result.errors.serviceType}</p>
+              <p className={errorTextClass}>{result.errors.serviceType}</p>
             )}
           </div>
 
           {renderServiceSpecificFields()}
 
           <div className="col-span-1">
-            <label htmlFor="date-time" className="block text-xs font-bold text-brand-gold uppercase tracking-wide mb-1">
+            <label htmlFor="date-time" className={labelClass}>
               {t('dateTime')}
             </label>
             <input
@@ -224,22 +250,22 @@ const BookingWidget: React.FC<BookingWidgetProps> = ({ services }) => {
               type="datetime-local"
               value={formData.dateTime}
               onChange={(e) => updateField('dateTime', e.target.value)}
-              className={`w-full bg-slate-800 border ${result?.errors?.dateTime ? 'border-red-500' : 'border-slate-600'} text-white py-3 px-4 rounded focus:outline-none focus:border-brand-gold transition-colors [color-scheme:dark]`}
+              className={fieldClass(hasError('dateTime'), '[color-scheme:dark]')}
             />
             {result?.errors?.dateTime && (
-              <p className="text-red-400 text-xs mt-1">{result.errors.dateTime}</p>
+              <p className={errorTextClass}>{result.errors.dateTime}</p>
             )}
           </div>
 
           <div className="col-span-1">
-            <label htmlFor="passengers" className="block text-xs font-bold text-brand-gold uppercase tracking-wide mb-1">
+            <label htmlFor="passengers" className={labelClass}>
               {t('passengers')}
             </label>
             <select
               id="passengers"
               value={formData.passengers}
               onChange={(e) => updateField('passengers', e.target.value)}
-              className={`w-full bg-slate-800 border ${result?.errors?.passengers ? 'border-red-500' : 'border-slate-600'} text-white py-3 px-4 rounded focus:outline-none focus:border-brand-gold transition-colors`}
+              className={fieldClass(hasError('passengers'))}
             >
               <option value="">{t('passengers')}</option>
               {passengerOptions.map((option) => (
@@ -249,95 +275,39 @@ const BookingWidget: React.FC<BookingWidgetProps> = ({ services }) => {
               ))}
             </select>
             {result?.errors?.passengers && (
-              <p className="text-red-400 text-xs mt-1">{result.errors.passengers}</p>
+              <p className={errorTextClass}>{result.errors.passengers}</p>
             )}
           </div>
 
           {formData.serviceType === 'hourly' && (
             <>
-              <div className="col-span-1">
-                <label htmlFor="pickup-location" className="block text-xs font-bold text-brand-gold uppercase tracking-wide mb-1">
-                  {t('pickup')}
-                </label>
-                <input
-                  id="pickup-location"
-                  type="text"
-                  value={formData.pickupLocation}
-                  onChange={(e) => updateField('pickupLocation', e.target.value)}
-                  placeholder="Airport or Address"
-                  className={`w-full bg-slate-800 border ${result?.errors?.pickupLocation ? 'border-red-500' : 'border-slate-600'} text-white py-3 px-4 rounded focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-500`}
-                />
-              </div>
-              <div className="col-span-1">
-                <label htmlFor="dropoff-location" className="block text-xs font-bold text-brand-gold uppercase tracking-wide mb-1">
-                  {t('dropoff')}
-                </label>
-                <input
-                  id="dropoff-location"
-                  type="text"
-                  value={formData.dropoffLocation}
-                  onChange={(e) => updateField('dropoffLocation', e.target.value)}
-                  placeholder="Airport or Address"
-                  className={`w-full bg-slate-800 border ${result?.errors?.dropoffLocation ? 'border-red-500' : 'border-slate-600'} text-white py-3 px-4 rounded focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-500`}
-                />
-              </div>
+              {renderTextField('pickup-location', t('pickup'), 'pickupLocation', {
+                placeholder: 'Airport or Address',
+              })}
+              {renderTextField(
+                'dropoff-location',
+                t('dropoff'),
+                'dropoffLocation',
+                { placeholder: 'Airport or Address' }
+              )}
             </>
           )}
 
-          <div className="col-span-1">
-            <label htmlFor="name" className="block text-xs font-bold text-brand-gold uppercase tracking-wide mb-1">
-              {t('name')}
-            </label>
-            <input
-              id="name"
-              type="text"
-              value={formData.name}
-              onChange={(e) => updateField('name', e.target.value)}
-              placeholder="Your name"
-              className={`w-full bg-slate-800 border ${result?.errors?.name ? 'border-red-500' : 'border-slate-600'} text-white py-3 px-4 rounded focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-500`}
-            />
-            {result?.errors?.name && (
-              <p className="text-red-400 text-xs mt-1">{result.errors.name}</p>
-            )}
-          </div>
-
-          <div className="col-span-1">
-            <label htmlFor="email" className="block text-xs font-bold text-brand-gold uppercase tracking-wide mb-1">
-              {t('email')}
-            </label>
-            <input
-              id="email"
-              type="email"
-              value={formData.email}
-              onChange={(e) => updateField('email', e.target.value)}
-              placeholder="you@example.com"
-              className={`w-full bg-slate-800 border ${result?.errors?.email ? 'border-red-500' : 'border-slate-600'} text-white py-3 px-4 rounded focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-500`}
-            />
-            {result?.errors?.email && (
-              <p className="text-red-400 text-xs mt-1">{result.errors.email}</p>
-            )}
-          </div>
-
-          <div className="col-span-1">
-            <label htmlFor="phone" className="block text-xs font-bold text-brand-gold uppercase tracking-wide mb-1">
-              {t('phone')}
-            </label>
-            <input
-              id="phone"
-              type="tel"
-              value={formData.phone}
-              onChange={(e) => updateField('phone', e.target.value)}
-              placeholder="+258 84 123 4567"
-              className={`w-full bg-slate-800 border ${result?.errors?.phone ? 'border-red-500' : 'border-slate-600'} text-white py-3 px-4 rounded focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-500`}
-            />
-            {result?.errors?.phone && (
-              <p className="text-red-400 text-xs mt-1">{result.errors.phone}</p>
-            )}
-          </div>
+          {renderTextField('name', t('name'), 'name', {
+            placeholder: 'Your name',
+          })}
+          {renderTextField('email', t('email'), 'email', {
+            type: 'email',
+            placeholder: 'you@example.com',
+          })}
+          {renderTextField('phone', t('phone'), 'phone', {
+            type: 'tel',
+            placeholder: '+258 84 123 4567',
+          })}
         </div>
 
         <div className="mt-4">
-          <label htmlFor="notes" className="block text-xs font-bold text-brand-gold uppercase tracking-wide mb-1">
+          <label htmlFor="notes" className={labelClass}>
             {t('notes')}
           </label>
           <textarea
@@ -346,18 +316,22 @@ const BookingWidget: React.FC<BookingWidgetProps> = ({ services }) => {
             onChange={(e) => updateField('notes', e.target.value)}
             placeholder={t('notesPlaceholder')}
             rows={3}
-            className="w-full bg-slate-800 border border-slate-600 text-white py-3 px-4 rounded focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-500"
+            className={`${inputBaseClass} border-slate-600 placeholder-gray-500`}
           />
         </div>
 
         <div className="mt-6 flex flex-col md:flex-row items-center justify-between gap-4">
           {result?.message && (
             <div
-              className={`text-sm ${result.success ? 'text-green-400' : 'text-red-400'}`}
+              className={`text-sm ${
+                result.success ? 'text-green-400' : 'text-red-400'
+              }`}
               role={result.success ? 'status' : 'alert'}
             >
               {result.success && result.reference && (
-                <span className="block font-semibold">Reference: {result.reference}</span>
+                <span className="block font-semibold">
+                  Reference: {result.reference}
+                </span>
               )}
               {result.message}
             </div>

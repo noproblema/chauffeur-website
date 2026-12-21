@@ -1,9 +1,10 @@
 import AdminServicesClient from '@/components/AdminServicesClient';
 import { getServices } from '@/lib/services.server';
+import { businessName } from '@/lib/content';
 
 export async function generateMetadata() {
   return {
-    title: 'Admin: Services | No Food for Lazy Man',
+    title: `Admin: Services | ${businessName}`,
   };
 }
 

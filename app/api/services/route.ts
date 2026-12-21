@@ -1,99 +1,65 @@
-import { Redis } from '@upstash/redis';
 import { NextResponse } from 'next/server';
 import {
-  charterRate as fallbackCharterRate,
-  fixedRoutes as fallbackFixedRoutes,
-  shuttleRoutes as fallbackShuttleRoutes,
-  tours as fallbackTours,
-} from '@/lib/services';
+  getServices,
+  normalizeServices,
+  SERVICES_REDIS_KEY,
+} from '@/lib/services.server';
+import { getRedis } from '@/lib/redis';
 
-const redis =
-  process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN
-    ? new Redis({
-        url: process.env.UPSTASH_REDIS_REST_URL,
-        token: process.env.UPSTASH_REDIS_REST_TOKEN,
-      })
-    : null;
+function unauthorized(message: string, status: number) {
+  return NextResponse.json({ success: false, message }, { status });
+}
 
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
+/** Returns an error response when admin access is denied, otherwise `null`. */
+function checkAdminAuth(request: Request): NextResponse | null {
+  const adminPassword = process.env.ADMIN_PASSWORD;
+
+  if (!adminPassword) {
+    return unauthorized('Admin password not configured.', 500);
+  }
+
+  const authHeader = request.headers.get('Authorization');
+  if (authHeader !== `Basic ${adminPassword}`) {
+    return unauthorized('Unauthorized.', 401);
+  }
+
+  return null;
+}
 
 export async function GET() {
-  if (!redis) {
-    return NextResponse.json({
-      fixedRoutes: fallbackFixedRoutes,
-      tours: fallbackTours,
-      shuttleRoutes: fallbackShuttleRoutes,
-      charterRate: fallbackCharterRate,
-    });
-  }
-
-  try {
-    const data = (await redis.get('services')) || {
-      fixedRoutes: fallbackFixedRoutes,
-      tours: fallbackTours,
-      shuttleRoutes: fallbackShuttleRoutes,
-      charterRate: fallbackCharterRate,
-    };
-
-    return NextResponse.json(data);
-  } catch (error) {
-    console.error('Redis GET error:', error);
-    return NextResponse.json(
-      {
-        fixedRoutes: fallbackFixedRoutes,
-        tours: fallbackTours,
-        shuttleRoutes: fallbackShuttleRoutes,
-        charterRate: fallbackCharterRate,
-      },
-      { status: 200 }
-    );
-  }
+  // Single source of truth for reading + normalizing services data.
+  const services = await getServices();
+  return NextResponse.json(services);
 }
 
 export async function POST(request: Request) {
-  const authHeader = request.headers.get('Authorization');
-
-  if (!ADMIN_PASSWORD) {
-    return NextResponse.json(
-      { success: false, message: 'Admin password not configured.' },
-      { status: 500 }
-    );
+  const authError = checkAdminAuth(request);
+  if (authError) {
+    return authError;
   }
 
-  if (!authHeader || authHeader !== `Basic ${ADMIN_PASSWORD}`) {
-    return NextResponse.json(
-      { success: false, message: 'Unauthorized.' },
-      { status: 401 }
-    );
-  }
-
+  const redis = getRedis();
   if (!redis) {
-    return NextResponse.json(
-      { success: false, message: 'Redis not configured.' },
-      { status: 500 }
-    );
+    return unauthorized('Redis not configured.', 500);
   }
 
   try {
     const body = await request.json();
-
-    await redis.set('services', body);
-
-    const deployHook = process.env.VERCEL_DEPLOY_HOOK;
-    if (deployHook) {
-      try {
-        await fetch(deployHook, { method: 'POST' });
-      } catch (deployError) {
-        console.error('Failed to trigger Vercel deploy hook:', deployError);
-      }
-    }
-
-    return NextResponse.json({ success: true });
+    await redis.set(SERVICES_REDIS_KEY, normalizeServices(body));
   } catch (error) {
     console.error('Redis POST error:', error);
-    return NextResponse.json(
-      { success: false, message: 'Failed to save services.' },
-      { status: 500 }
-    );
+    return unauthorized('Failed to save services.', 500);
   }
+
+  // Best-effort rebuild trigger; failures here must not fail the save.
+  const deployHook = process.env.VERCEL_DEPLOY_HOOK;
+  if (deployHook) {
+    try {
+      await fetch(deployHook, { method: 'POST' });
+    } catch (deployError) {
+      console.error('Failed to trigger Vercel deploy hook:', deployError);
+    }
+  }
+
+  return NextResponse.json({ success: true });
 }

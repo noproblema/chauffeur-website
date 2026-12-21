@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
+import { businessName } from '@/lib/content';
 
 export const metadata: Metadata = {
-  title: 'Services | No Food for Lazy Man',
+  title: `Services | ${businessName}`,
   description: 'Reliable chauffeur services in Mozambique.',
 };
 

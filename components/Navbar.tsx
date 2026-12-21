@@ -2,9 +2,8 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
-import { Link } from '@/i18n/navigation';
+import { Link, usePathname } from '@/i18n/navigation';
 import { useTranslations, useLocale } from 'next-intl';
-import { usePathname } from '@/i18n/navigation';
 import { Menu, X } from 'lucide-react';
 
 const Navbar: React.FC = () => {
@@ -23,6 +22,8 @@ const Navbar: React.FC = () => {
     { name: t('services'), href: '/services' },
     { name: t('about'), href: '/about' },
   ];
+
+  const closeMenu = () => setIsOpen(false);
 
   return (
     <nav
@@ -105,7 +106,7 @@ const Navbar: React.FC = () => {
                 key={link.name}
                 href={link.href}
                 className="block px-3 py-3 rounded-md text-base font-medium text-brand-navy hover:text-brand-green hover:bg-brand-sand transition-colors"
-                onClick={() => setIsOpen(false)}
+                onClick={closeMenu}
               >
                 {link.name}
               </Link>
@@ -113,7 +114,7 @@ const Navbar: React.FC = () => {
             <Link
               href="/book"
               className="block text-center w-full bg-brand-green text-white px-4 py-3 rounded-lg font-bold hover:bg-green-800 transition-colors shadow-md"
-              onClick={() => setIsOpen(false)}
+              onClick={closeMenu}
             >
               {t('bookNow')}
             </Link>
@@ -121,7 +122,7 @@ const Navbar: React.FC = () => {
               <a
                 href={otherLocaleHref}
                 className="text-sm font-semibold text-brand-navy hover:text-brand-red transition-colors uppercase tracking-wide"
-                onClick={() => setIsOpen(false)}
+                onClick={closeMenu}
               >
                 {otherLocale === 'en' ? 'English' : 'Português'}
               </a>

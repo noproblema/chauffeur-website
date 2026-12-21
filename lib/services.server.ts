@@ -1,62 +1,75 @@
-import { Redis } from '@upstash/redis';
+import { getRedis } from './redis';
 import {
   charterRate as staticCharterRate,
   fixedRoutes as staticFixedRoutes,
   shuttleRoutes as staticShuttleRoutes,
   tours as staticTours,
+  type CharterRate,
+  type FixedRoute,
+  type ShuttleRoute,
+  type Tour,
 } from './services';
 
-const redis =
-  process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN
-    ? new Redis({
-        url: process.env.UPSTASH_REDIS_REST_URL,
-        token: process.env.UPSTASH_REDIS_REST_TOKEN,
-      })
-    : null;
+export const SERVICES_REDIS_KEY = 'services';
 
-type ServicesData = {
-  fixedRoutes: typeof staticFixedRoutes;
-  tours: typeof staticTours;
-  shuttleRoutes: typeof staticShuttleRoutes;
-  charterRate: typeof staticCharterRate;
+export type ServicesData = {
+  fixedRoutes: FixedRoute[];
+  tours: Tour[];
+  shuttleRoutes: ShuttleRoute[];
+  charterRate: CharterRate;
 };
 
+/** Static data bundled with the repo, used when Redis is unavailable. */
+export const staticServices: ServicesData = {
+  fixedRoutes: staticFixedRoutes,
+  tours: staticTours,
+  shuttleRoutes: staticShuttleRoutes,
+  charterRate: staticCharterRate,
+};
+
+const isValidArray = (value: unknown): value is Array<unknown> =>
+  Array.isArray(value);
+
+/** Merge a partially-populated Redis payload over the static defaults. */
+export function normalizeServices(data: unknown): ServicesData {
+  if (!data || typeof data !== 'object') {
+    return staticServices;
+  }
+
+  const partial = data as Partial<ServicesData>;
+
+  return {
+    fixedRoutes: isValidArray(partial.fixedRoutes)
+      ? (partial.fixedRoutes as FixedRoute[])
+      : staticServices.fixedRoutes,
+    tours: isValidArray(partial.tours)
+      ? (partial.tours as Tour[])
+      : staticServices.tours,
+    shuttleRoutes: isValidArray(partial.shuttleRoutes)
+      ? (partial.shuttleRoutes as ShuttleRoute[])
+      : staticServices.shuttleRoutes,
+    charterRate:
+      partial.charterRate && typeof partial.charterRate === 'object'
+        ? partial.charterRate
+        : staticServices.charterRate,
+  };
+}
+
+/**
+ * Reads services from Redis, falling back to the bundled static data
+ * whenever Redis is unconfigured or unreachable.
+ */
 export async function getServices(): Promise<ServicesData> {
+  const redis = getRedis();
   if (!redis) {
-    return {
-      fixedRoutes: staticFixedRoutes,
-      tours: staticTours,
-      shuttleRoutes: staticShuttleRoutes,
-      charterRate: staticCharterRate,
-    };
+    return staticServices;
   }
 
   try {
-    const data = await redis.get<Partial<ServicesData>>('services');
-
-    if (data) {
-      return {
-        fixedRoutes: Array.isArray(data.fixedRoutes)
-          ? data.fixedRoutes
-          : staticFixedRoutes,
-        tours: Array.isArray(data.tours) ? data.tours : staticTours,
-        shuttleRoutes: Array.isArray(data.shuttleRoutes)
-          ? data.shuttleRoutes
-          : staticShuttleRoutes,
-        charterRate:
-          data.charterRate && typeof data.charterRate === 'object'
-            ? (data.charterRate as typeof staticCharterRate)
-            : staticCharterRate,
-      };
-    }
+    const data = await redis.get<Partial<ServicesData>>(SERVICES_REDIS_KEY);
+    return normalizeServices(data);
   } catch (error) {
     console.error('Failed to fetch services from Redis:', error);
+    return staticServices;
   }
-
-  return {
-    fixedRoutes: staticFixedRoutes,
-    tours: staticTours,
-    shuttleRoutes: staticShuttleRoutes,
-    charterRate: staticCharterRate,
-  };
 }

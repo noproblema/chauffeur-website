@@ -1,25 +1,28 @@
 export type Locale = 'en' | 'pt';
 
+/** A string translated into every supported locale. */
+export type LocalizedString = Record<Locale, string>;
+
 export type FixedRoute = {
   id: string;
-  pickup: Record<Locale, string>;
-  dropoff: Record<Locale, string>;
+  pickup: LocalizedString;
+  dropoff: LocalizedString;
   price: number;
   currency: string;
 };
 
 export type Tour = {
   id: string;
-  name: Record<Locale, string>;
-  duration: Record<Locale, string>;
+  name: LocalizedString;
+  duration: LocalizedString;
   price: number;
   currency: string;
 };
 
 export type ShuttleRoute = {
   id: string;
-  name: Record<Locale, string>;
-  schedule: Record<Locale, string>;
+  name: LocalizedString;
+  schedule: LocalizedString;
   price: number;
   currency: string;
 };

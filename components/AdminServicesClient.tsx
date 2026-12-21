@@ -1,7 +1,13 @@
 'use client';
 
 import React, { useState } from 'react';
-import { CharterRate, FixedRoute, Tour, ShuttleRoute } from '@/lib/services';
+import type {
+  CharterRate,
+  FixedRoute,
+  Locale,
+  ShuttleRoute,
+  Tour,
+} from '@/lib/services';
 
 export type AdminServicesData = {
   fixedRoutes: FixedRoute[];
@@ -10,29 +16,304 @@ export type AdminServicesData = {
   charterRate: CharterRate;
 };
 
+/* ------------------------------------------------------------------ */
+/* Shared UI primitives                                                */
+/* ------------------------------------------------------------------ */
+
+const inputClass =
+  'w-full bg-slate-800 border border-slate-600 text-white py-2 px-3 rounded';
+const headerCellClass =
+  'text-xs font-bold text-brand-gold uppercase tracking-wide';
+const rowClass =
+  'grid grid-cols-1 md:grid-cols-5 gap-3 mb-4 pb-4 border-b border-slate-700 last:border-0';
+const submitButtonClass =
+  'bg-brand-red text-white font-bold py-2 px-6 rounded-full hover:bg-red-800 transition-colors disabled:opacity-50';
+
+type LabeledFieldProps = {
+  label: string;
+  mobileLabel?: string;
+  children: React.ReactNode;
+};
+
+function LabeledField({ label, mobileLabel, children }: LabeledFieldProps) {
+  return (
+    <div>
+      {mobileLabel !== undefined ? (
+        <div className="md:hidden text-xs font-bold text-brand-gold uppercase mb-1">
+          {mobileLabel}
+        </div>
+      ) : (
+        <div className={headerCellClass + ' mb-1'}>{label}</div>
+      )}
+      {children}
+    </div>
+  );
+}
+
+function LanguageTabs({
+  lang,
+  onChange,
+}: {
+  lang: Locale;
+  onChange: (lang: Locale) => void;
+}) {
+  const tabs: Array<{ value: Locale; label: string }> = [
+    { value: 'en', label: 'English' },
+    { value: 'pt', label: 'Português' },
+  ];
+
+  return (
+    <div className="inline-flex rounded-full bg-slate-800 p-1 border border-slate-600">
+      {tabs.map((tab) => (
+        <button
+          key={tab.value}
+          type="button"
+          onClick={() => onChange(tab.value)}
+          className={`px-4 py-1 rounded-full text-sm font-bold transition-colors ${
+            lang === tab.value
+              ? 'bg-brand-gold text-slate-900'
+              : 'text-gray-300 hover:text-white'
+          }`}
+        >
+          {tab.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Generic editable list (fixed routes / tours / shuttles share it)    */
+/* ------------------------------------------------------------------ */
+
+/** A localized text field plus the shared price/currency fields. */
+type LocalizedListEntry = {
+  id: string;
+  price: number;
+  currency: string;
+} & Record<string, unknown>;
+
+type LocalizedFieldSpec = {
+  /** Key of the `Record<Locale, string>` property being edited. */
+  key: string;
+  label: string;
+};
+
+function LocalizedListEditor<T extends LocalizedListEntry>({
+  title,
+  addLabel,
+  items,
+  localizedFields,
+  lang,
+  createEmpty,
+  onChange,
+}: {
+  title: string;
+  addLabel: string;
+  items: T[];
+  localizedFields: LocalizedFieldSpec[];
+  lang: Locale;
+  createEmpty: () => T;
+  onChange: (items: T[]) => void;
+}) {
+  const updateItem = (index: number, patch: Partial<T>) => {
+    onChange(items.map((item, i) => (i === index ? { ...item, ...patch } : item)));
+  };
+
+  const removeItem = (index: number) => {
+    onChange(items.filter((_, i) => i !== index));
+  };
+
+  const updateLocalized = (
+    index: number,
+    fieldKey: string,
+    value: string
+  ) => {
+    const current = items[index][fieldKey] as Record<Locale, string>;
+    updateItem(index, {
+      [fieldKey]: { ...current, [lang]: value },
+    } as Partial<T>);
+  };
+
+  const headerLabels = [
+    ...localizedFields.map((f) => `${f.label} (${lang.toUpperCase()})`),
+    'Price',
+    'Currency',
+  ];
+
+  return (
+    <section className="bg-slate-900 border border-slate-700 rounded-lg p-6">
+      <div className="flex items-center justify-between mb-4">
+        <h2 className="text-xl font-serif font-bold text-white">{title}</h2>
+        <button
+          type="button"
+          onClick={() => onChange([...items, createEmpty()])}
+          className="text-brand-gold hover:text-white text-sm font-bold"
+        >
+          {addLabel}
+        </button>
+      </div>
+
+      <div className="hidden md:grid md:grid-cols-5 gap-3 mb-2 px-1">
+        {headerLabels.map((label) => (
+          <span key={label} className={headerCellClass}>
+            {label}
+          </span>
+        ))}
+        <span className="sr-only">Actions</span>
+      </div>
+
+      {items.map((item, index) => (
+        <div key={item.id} className={rowClass}>
+          {localizedFields.map((field) => (
+            <LabeledField
+              key={field.key}
+              label={field.label}
+              mobileLabel={`${field.label} (${lang.toUpperCase()})`}
+            >
+              <input
+                value={(item[field.key] as Record<Locale, string>)[lang]}
+                onChange={(e) => updateLocalized(index, field.key, e.target.value)}
+                className={inputClass}
+              />
+            </LabeledField>
+          ))}
+
+          <LabeledField label="Price" mobileLabel="Price">
+            <input
+              type="number"
+              value={item.price}
+              onChange={(e) => updateItem(index, { price: Number(e.target.value) })}
+              className={inputClass}
+            />
+          </LabeledField>
+
+          <LabeledField label="Currency" mobileLabel="Currency">
+            <input
+              value={item.currency}
+              onChange={(e) =>
+                updateItem(index, { currency: e.target.value })
+              }
+              className={inputClass}
+            />
+          </LabeledField>
+
+          <div className="flex items-end">
+            <button
+              type="button"
+              onClick={() => removeItem(index)}
+              className="text-red-400 text-sm"
+            >
+              Remove
+            </button>
+          </div>
+        </div>
+      ))}
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Charter rate editor                                                 */
+/* ------------------------------------------------------------------ */
+
+function CharterRateEditor({
+  value,
+  onChange,
+}: {
+  value: CharterRate;
+  onChange: (rate: CharterRate) => void;
+}) {
+  const fields: Array<{
+    label: string;
+    input: React.ReactNode;
+  }> = [
+    {
+      label: 'Hourly Rate',
+      input: (
+        <input
+          type="number"
+          value={value.hourly}
+          onChange={(e) => onChange({ ...value, hourly: Number(e.target.value) })}
+          className={inputClass}
+        />
+      ),
+    },
+    {
+      label: 'Currency',
+      input: (
+        <input
+          value={value.currency}
+          onChange={(e) => onChange({ ...value, currency: e.target.value })}
+          className={inputClass}
+        />
+      ),
+    },
+    {
+      label: 'Minimum Hours',
+      input: (
+        <input
+          type="number"
+          value={value.minimumHours}
+          onChange={(e) =>
+            onChange({ ...value, minimumHours: Number(e.target.value) })
+          }
+          className={inputClass}
+        />
+      ),
+    },
+  ];
+
+  return (
+    <section className="bg-slate-900 border border-slate-700 rounded-lg p-6">
+      <h2 className="text-xl font-serif font-bold text-white mb-4">
+        Charter Rate
+      </h2>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+        {fields.map((field) => (
+          <LabeledField key={field.label} label={field.label}>
+            {field.input}
+          </LabeledField>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Empty-item factories                                                */
+/* ------------------------------------------------------------------ */
+
+const newId = () => crypto.randomUUID();
+const blankLocalized = (): Record<Locale, string> => ({ en: '', pt: '' });
+
 const emptyFixedRoute = (): FixedRoute => ({
-  id: crypto.randomUUID(),
-  pickup: { en: '', pt: '' },
-  dropoff: { en: '', pt: '' },
+  id: newId(),
+  pickup: blankLocalized(),
+  dropoff: blankLocalized(),
   price: 0,
   currency: 'USD',
 });
 
 const emptyTour = (): Tour => ({
-  id: crypto.randomUUID(),
-  name: { en: '', pt: '' },
-  duration: { en: '', pt: '' },
+  id: newId(),
+  name: blankLocalized(),
+  duration: blankLocalized(),
   price: 0,
   currency: 'USD',
 });
 
 const emptyShuttle = (): ShuttleRoute => ({
-  id: crypto.randomUUID(),
-  name: { en: '', pt: '' },
-  schedule: { en: '', pt: '' },
+  id: newId(),
+  name: blankLocalized(),
+  schedule: blankLocalized(),
   price: 0,
   currency: 'USD',
 });
+
+/* ------------------------------------------------------------------ */
+/* Main admin component                                                */
+/* ------------------------------------------------------------------ */
 
 export default function AdminServicesClient({
   initialData,
@@ -44,15 +325,15 @@ export default function AdminServicesClient({
   const [data, setData] = useState<AdminServicesData>(initialData);
   const [status, setStatus] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
-  const [lang, setLang] = useState<'en' | 'pt'>('en');
+  const [lang, setLang] = useState<Locale>('en');
+
+  const authHeaders = { Authorization: `Basic ${password}` };
 
   const login = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     try {
-      const res = await fetch('/api/services', {
-        headers: { Authorization: `Basic ${password}` },
-      });
+      const res = await fetch('/api/services', { headers: authHeaders });
       if (!res.ok) {
         setStatus('Invalid password.');
         return;
@@ -78,18 +359,11 @@ export default function AdminServicesClient({
     try {
       const res = await fetch('/api/services', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Basic ${password}`,
-        },
+        headers: { 'Content-Type': 'application/json', ...authHeaders },
         body: JSON.stringify(data),
       });
       const result = await res.json();
-      if (result.success) {
-        setStatus('Saved. A redeploy has been triggered.');
-      } else {
-        setStatus(result.message || 'Save failed.');
-      }
+      setStatus(result.success ? 'Saved. A redeploy has been triggered.' : result.message || 'Save failed.');
     } catch {
       setStatus('Save failed.');
     } finally {
@@ -118,7 +392,7 @@ export default function AdminServicesClient({
         <button
           type="submit"
           disabled={loading}
-          className="bg-brand-red text-white font-bold py-2 px-6 rounded-full hover:bg-red-800 transition-colors disabled:opacity-50"
+          className={submitButtonClass}
         >
           {loading ? 'Loading...' : 'Login'}
         </button>
@@ -138,7 +412,7 @@ export default function AdminServicesClient({
           <button
             type="submit"
             disabled={loading}
-            className="bg-brand-red text-white font-bold py-2 px-6 rounded-full hover:bg-red-800 transition-colors disabled:opacity-50"
+            className={submitButtonClass}
           >
             {loading ? 'Saving...' : 'Save & Rebuild'}
           </button>
@@ -155,320 +429,51 @@ export default function AdminServicesClient({
         </div>
       )}
 
-      {/* Fixed Routes */}
-      <section className="bg-slate-900 border border-slate-700 rounded-lg p-6">
-        <div className="flex items-center justify-between mb-4">
-          <h2 className="text-xl font-serif font-bold text-white">Fixed Routes</h2>
-          <button
-            type="button"
-            onClick={() =>
-              setData((prev) => ({
-                ...prev,
-                fixedRoutes: [...prev.fixedRoutes, emptyFixedRoute()],
-              }))
-            }
-            className="text-brand-gold hover:text-white text-sm font-bold"
-          >
-            + Add Route
-          </button>
-        </div>
+      <LocalizedListEditor<FixedRoute>
+        title="Fixed Routes"
+        addLabel="+ Add Route"
+        items={data.fixedRoutes}
+        localizedFields={[
+          { key: 'pickup', label: 'Pickup' },
+          { key: 'dropoff', label: 'Dropoff' },
+        ]}
+        lang={lang}
+        createEmpty={emptyFixedRoute}
+        onChange={(fixedRoutes) => setData((prev) => ({ ...prev, fixedRoutes }))}
+      />
 
-        <div className="hidden md:grid md:grid-cols-5 gap-3 mb-2 px-1">
-          <span className="text-xs font-bold text-brand-gold uppercase tracking-wide">
-            Pickup ({lang.toUpperCase()})
-          </span>
-          <span className="text-xs font-bold text-brand-gold uppercase tracking-wide">
-            Dropoff ({lang.toUpperCase()})
-          </span>
-          <span className="text-xs font-bold text-brand-gold uppercase tracking-wide">Price</span>
-          <span className="text-xs font-bold text-brand-gold uppercase tracking-wide">Currency</span>
-          <span className="sr-only">Actions</span>
-        </div>
+      <LocalizedListEditor<Tour>
+        title="Tours"
+        addLabel="+ Add Tour"
+        items={data.tours}
+        localizedFields={[
+          { key: 'name', label: 'Name' },
+          { key: 'duration', label: 'Duration' },
+        ]}
+        lang={lang}
+        createEmpty={emptyTour}
+        onChange={(tours) => setData((prev) => ({ ...prev, tours }))}
+      />
 
-        {data.fixedRoutes.map((route, index) => (
-          <div
-            key={route.id}
-            className="grid grid-cols-1 md:grid-cols-5 gap-3 mb-4 pb-4 border-b border-slate-700 last:border-0"
-          >
-            <div>
-              <div className="md:hidden text-xs font-bold text-brand-gold uppercase mb-1">
-                Pickup ({lang.toUpperCase()})
-              </div>
-              <input
-                value={route.pickup[lang]}
-                onChange={(e) => updateRoute(index, 'pickup', lang, e.target.value)}
-                className="w-full bg-slate-800 border border-slate-600 text-white py-2 px-3 rounded"
-              />
-            </div>
-            <div>
-              <div className="md:hidden text-xs font-bold text-brand-gold uppercase mb-1">
-                Dropoff ({lang.toUpperCase()})
-              </div>
-              <input
-                value={route.dropoff[lang]}
-                onChange={(e) => updateRoute(index, 'dropoff', lang, e.target.value)}
-                className="w-full bg-slate-800 border border-slate-600 text-white py-2 px-3 rounded"
-              />
-            </div>
-            <div>
-              <div className="md:hidden text-xs font-bold text-brand-gold uppercase mb-1">Price</div>
-              <input
-                type="number"
-                value={route.price}
-                onChange={(e) =>
-                  updateRoute(index, 'price', undefined, Number(e.target.value))
-                }
-                className="w-full bg-slate-800 border border-slate-600 text-white py-2 px-3 rounded"
-              />
-            </div>
-            <div>
-              <div className="md:hidden text-xs font-bold text-brand-gold uppercase mb-1">Currency</div>
-              <input
-                value={route.currency}
-                onChange={(e) =>
-                  updateRoute(index, 'currency', undefined, e.target.value)
-                }
-                className="w-full bg-slate-800 border border-slate-600 text-white py-2 px-3 rounded"
-              />
-            </div>
-            <div className="flex items-end">
-              <button
-                type="button"
-                onClick={() => removeRoute(index)}
-                className="text-red-400 text-sm"
-              >
-                Remove
-              </button>
-            </div>
-          </div>
-        ))}
-      </section>
+      <LocalizedListEditor<ShuttleRoute>
+        title="Shuttle Routes"
+        addLabel="+ Add Shuttle"
+        items={data.shuttleRoutes}
+        localizedFields={[
+          { key: 'name', label: 'Name' },
+          { key: 'schedule', label: 'Schedule' },
+        ]}
+        lang={lang}
+        createEmpty={emptyShuttle}
+        onChange={(shuttleRoutes) =>
+          setData((prev) => ({ ...prev, shuttleRoutes }))
+        }
+      />
 
-      {/* Tours */}
-      <section className="bg-slate-900 border border-slate-700 rounded-lg p-6">
-        <div className="flex items-center justify-between mb-4">
-          <h2 className="text-xl font-serif font-bold text-white">Tours</h2>
-          <button
-            type="button"
-            onClick={() =>
-              setData((prev) => ({
-                ...prev,
-                tours: [...prev.tours, emptyTour()],
-              }))
-            }
-            className="text-brand-gold hover:text-white text-sm font-bold"
-          >
-            + Add Tour
-          </button>
-        </div>
-
-        <div className="hidden md:grid md:grid-cols-5 gap-3 mb-2 px-1">
-          <span className="text-xs font-bold text-brand-gold uppercase tracking-wide">
-            Name ({lang.toUpperCase()})
-          </span>
-          <span className="text-xs font-bold text-brand-gold uppercase tracking-wide">
-            Duration ({lang.toUpperCase()})
-          </span>
-          <span className="text-xs font-bold text-brand-gold uppercase tracking-wide">Price</span>
-          <span className="text-xs font-bold text-brand-gold uppercase tracking-wide">Currency</span>
-          <span className="sr-only">Actions</span>
-        </div>
-
-        {data.tours.map((tour, index) => (
-          <div
-            key={tour.id}
-            className="grid grid-cols-1 md:grid-cols-5 gap-3 mb-4 pb-4 border-b border-slate-700 last:border-0"
-          >
-            <div>
-              <div className="md:hidden text-xs font-bold text-brand-gold uppercase mb-1">
-                Name ({lang.toUpperCase()})
-              </div>
-              <input
-                value={tour.name[lang]}
-                onChange={(e) => updateTour(index, 'name', lang, e.target.value)}
-                className="w-full bg-slate-800 border border-slate-600 text-white py-2 px-3 rounded"
-              />
-            </div>
-            <div>
-              <div className="md:hidden text-xs font-bold text-brand-gold uppercase mb-1">
-                Duration ({lang.toUpperCase()})
-              </div>
-              <input
-                value={tour.duration[lang]}
-                onChange={(e) => updateTour(index, 'duration', lang, e.target.value)}
-                className="w-full bg-slate-800 border border-slate-600 text-white py-2 px-3 rounded"
-              />
-            </div>
-            <div>
-              <div className="md:hidden text-xs font-bold text-brand-gold uppercase mb-1">Price</div>
-              <input
-                type="number"
-                value={tour.price}
-                onChange={(e) =>
-                  updateTour(index, 'price', undefined, Number(e.target.value))
-                }
-                className="w-full bg-slate-800 border border-slate-600 text-white py-2 px-3 rounded"
-              />
-            </div>
-            <div>
-              <div className="md:hidden text-xs font-bold text-brand-gold uppercase mb-1">Currency</div>
-              <input
-                value={tour.currency}
-                onChange={(e) =>
-                  updateTour(index, 'currency', undefined, e.target.value)
-                }
-                className="w-full bg-slate-800 border border-slate-600 text-white py-2 px-3 rounded"
-              />
-            </div>
-            <div className="flex items-end">
-              <button
-                type="button"
-                onClick={() => removeTour(index)}
-                className="text-red-400 text-sm"
-              >
-                Remove
-              </button>
-            </div>
-          </div>
-        ))}
-      </section>
-
-      {/* Shuttle Routes */}
-      <section className="bg-slate-900 border border-slate-700 rounded-lg p-6">
-        <div className="flex items-center justify-between mb-4">
-          <h2 className="text-xl font-serif font-bold text-white">Shuttle Routes</h2>
-          <button
-            type="button"
-            onClick={() =>
-              setData((prev) => ({
-                ...prev,
-                shuttleRoutes: [...prev.shuttleRoutes, emptyShuttle()],
-              }))
-            }
-            className="text-brand-gold hover:text-white text-sm font-bold"
-          >
-            + Add Shuttle
-          </button>
-        </div>
-
-        <div className="hidden md:grid md:grid-cols-5 gap-3 mb-2 px-1">
-          <span className="text-xs font-bold text-brand-gold uppercase tracking-wide">
-            Name ({lang.toUpperCase()})
-          </span>
-          <span className="text-xs font-bold text-brand-gold uppercase tracking-wide">
-            Schedule ({lang.toUpperCase()})
-          </span>
-          <span className="text-xs font-bold text-brand-gold uppercase tracking-wide">Price</span>
-          <span className="text-xs font-bold text-brand-gold uppercase tracking-wide">Currency</span>
-          <span className="sr-only">Actions</span>
-        </div>
-
-        {data.shuttleRoutes.map((route, index) => (
-          <div
-            key={route.id}
-            className="grid grid-cols-1 md:grid-cols-5 gap-3 mb-4 pb-4 border-b border-slate-700 last:border-0"
-          >
-            <div>
-              <div className="md:hidden text-xs font-bold text-brand-gold uppercase mb-1">
-                Name ({lang.toUpperCase()})
-              </div>
-              <input
-                value={route.name[lang]}
-                onChange={(e) => updateShuttle(index, 'name', lang, e.target.value)}
-                className="w-full bg-slate-800 border border-slate-600 text-white py-2 px-3 rounded"
-              />
-            </div>
-            <div>
-              <div className="md:hidden text-xs font-bold text-brand-gold uppercase mb-1">
-                Schedule ({lang.toUpperCase()})
-              </div>
-              <input
-                value={route.schedule[lang]}
-                onChange={(e) => updateShuttle(index, 'schedule', lang, e.target.value)}
-                className="w-full bg-slate-800 border border-slate-600 text-white py-2 px-3 rounded"
-              />
-            </div>
-            <div>
-              <div className="md:hidden text-xs font-bold text-brand-gold uppercase mb-1">Price</div>
-              <input
-                type="number"
-                value={route.price}
-                onChange={(e) =>
-                  updateShuttle(index, 'price', undefined, Number(e.target.value))
-                }
-                className="w-full bg-slate-800 border border-slate-600 text-white py-2 px-3 rounded"
-              />
-            </div>
-            <div>
-              <div className="md:hidden text-xs font-bold text-brand-gold uppercase mb-1">Currency</div>
-              <input
-                value={route.currency}
-                onChange={(e) =>
-                  updateShuttle(index, 'currency', undefined, e.target.value)
-                }
-                className="w-full bg-slate-800 border border-slate-600 text-white py-2 px-3 rounded"
-              />
-            </div>
-            <div className="flex items-end">
-              <button
-                type="button"
-                onClick={() => removeShuttle(index)}
-                className="text-red-400 text-sm"
-              >
-                Remove
-              </button>
-            </div>
-          </div>
-        ))}
-      </section>
-
-      {/* Charter Rate */}
-      <section className="bg-slate-900 border border-slate-700 rounded-lg p-6">
-        <h2 className="text-xl font-serif font-bold text-white mb-4">Charter Rate</h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-          <div>
-            <div className="text-xs font-bold text-brand-gold uppercase tracking-wide mb-1">Hourly Rate</div>
-            <input
-              type="number"
-              value={data.charterRate.hourly}
-              onChange={(e) =>
-                setData((prev) => ({
-                  ...prev,
-                  charterRate: { ...prev.charterRate, hourly: Number(e.target.value) },
-                }))
-              }
-              className="w-full bg-slate-800 border border-slate-600 text-white py-2 px-3 rounded"
-            />
-          </div>
-          <div>
-            <div className="text-xs font-bold text-brand-gold uppercase tracking-wide mb-1">Currency</div>
-            <input
-              value={data.charterRate.currency}
-              onChange={(e) =>
-                setData((prev) => ({
-                  ...prev,
-                  charterRate: { ...prev.charterRate, currency: e.target.value },
-                }))
-              }
-              className="w-full bg-slate-800 border border-slate-600 text-white py-2 px-3 rounded"
-            />
-          </div>
-          <div>
-            <div className="text-xs font-bold text-brand-gold uppercase tracking-wide mb-1">Minimum Hours</div>
-            <input
-              type="number"
-              value={data.charterRate.minimumHours}
-              onChange={(e) =>
-                setData((prev) => ({
-                  ...prev,
-                  charterRate: { ...prev.charterRate, minimumHours: Number(e.target.value) },
-                }))
-              }
-              className="w-full bg-slate-800 border border-slate-600 text-white py-2 px-3 rounded"
-            />
-          </div>
-        </div>
-      </section>
+      <CharterRateEditor
+        value={data.charterRate}
+        onChange={(charterRate) => setData((prev) => ({ ...prev, charterRate }))}
+      />
 
       <button
         type="submit"
@@ -478,127 +483,5 @@ export default function AdminServicesClient({
         {loading ? 'Saving...' : 'Save & Rebuild'}
       </button>
     </form>
-  );
-
-  function updateRoute(
-    index: number,
-    field: 'pickup' | 'dropoff' | 'price' | 'currency',
-    subfield: 'en' | 'pt' | undefined,
-    value: string | number
-  ) {
-    setData((prev) => {
-      const updated = [...prev.fixedRoutes];
-      if (field === 'price') {
-        updated[index] = { ...updated[index], price: Number(value) };
-      } else if (field === 'currency') {
-        updated[index] = { ...updated[index], currency: String(value) };
-      } else if (subfield) {
-        updated[index] = {
-          ...updated[index],
-          [field]: { ...updated[index][field], [subfield]: value },
-        };
-      }
-      return { ...prev, fixedRoutes: updated };
-    });
-  }
-
-  function removeRoute(index: number) {
-    setData((prev) => ({
-      ...prev,
-      fixedRoutes: prev.fixedRoutes.filter((_, i) => i !== index),
-    }));
-  }
-
-  function updateTour(
-    index: number,
-    field: 'name' | 'duration' | 'price' | 'currency',
-    subfield: 'en' | 'pt' | undefined,
-    value: string | number
-  ) {
-    setData((prev) => {
-      const updated = [...prev.tours];
-      if (field === 'price') {
-        updated[index] = { ...updated[index], price: Number(value) };
-      } else if (field === 'currency') {
-        updated[index] = { ...updated[index], currency: String(value) };
-      } else if (subfield) {
-        updated[index] = {
-          ...updated[index],
-          [field]: { ...updated[index][field], [subfield]: value },
-        };
-      }
-      return { ...prev, tours: updated };
-    });
-  }
-
-  function removeTour(index: number) {
-    setData((prev) => ({
-      ...prev,
-      tours: prev.tours.filter((_, i) => i !== index),
-    }));
-  }
-
-  function updateShuttle(
-    index: number,
-    field: 'name' | 'schedule' | 'price' | 'currency',
-    subfield: 'en' | 'pt' | undefined,
-    value: string | number
-  ) {
-    setData((prev) => {
-      const updated = [...prev.shuttleRoutes];
-      if (field === 'price') {
-        updated[index] = { ...updated[index], price: Number(value) };
-      } else if (field === 'currency') {
-        updated[index] = { ...updated[index], currency: String(value) };
-      } else if (subfield) {
-        updated[index] = {
-          ...updated[index],
-          [field]: { ...updated[index][field], [subfield]: value },
-        };
-      }
-      return { ...prev, shuttleRoutes: updated };
-    });
-  }
-
-  function removeShuttle(index: number) {
-    setData((prev) => ({
-      ...prev,
-      shuttleRoutes: prev.shuttleRoutes.filter((_, i) => i !== index),
-    }));
-  }
-}
-
-function LanguageTabs({
-  lang,
-  onChange,
-}: {
-  lang: 'en' | 'pt';
-  onChange: (lang: 'en' | 'pt') => void;
-}) {
-  return (
-    <div className="inline-flex rounded-full bg-slate-800 p-1 border border-slate-600">
-      <button
-        type="button"
-        onClick={() => onChange('en')}
-        className={`px-4 py-1 rounded-full text-sm font-bold transition-colors ${
-          lang === 'en'
-            ? 'bg-brand-gold text-slate-900'
-            : 'text-gray-300 hover:text-white'
-        }`}
-      >
-        English
-      </button>
-      <button
-        type="button"
-        onClick={() => onChange('pt')}
-        className={`px-4 py-1 rounded-full text-sm font-bold transition-colors ${
-          lang === 'pt'
-            ? 'bg-brand-gold text-slate-900'
-            : 'text-gray-300 hover:text-white'
-        }`}
-      >
-        Português
-      </button>
-    </div>
   );
 }

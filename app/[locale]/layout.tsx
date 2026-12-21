@@ -8,6 +8,11 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import { routing } from '@/i18n/routing'
 
+type Locale = (typeof routing.locales)[number]
+
+const isSupportedLocale = (locale: string): locale is Locale =>
+  (routing.locales as readonly string[]).includes(locale)
+
 const inter = Inter({
   subsets: ['latin'],
   variable: '--font-inter',
@@ -27,6 +32,9 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>
 }): Promise<Metadata> {
   const { locale } = await params
+  if (!isSupportedLocale(locale)) {
+    return {}
+  }
   const messages = await getMessages({ locale })
   const meta = (messages.metadata as Record<string, string>) || {}
 
@@ -45,7 +53,7 @@ export default async function RootLayout({
 }) {
   const { locale } = await params
 
-  if (!routing.locales.includes(locale as 'en' | 'pt')) {
+  if (!isSupportedLocale(locale)) {
     notFound()
   }
 
@@ -56,9 +64,8 @@ export default async function RootLayout({
       <body className="bg-brand-light text-brand-dark antialiased">
         <NextIntlClientProvider messages={messages} locale={locale}>
           <Navbar />
-          <main className="min-h-screen pt-20"> {/* pt-20 to account for fixed navbar */}
-            {children}
-          </main>
+          {/* pt-20 accounts for the fixed navbar */}
+          <main className="min-h-screen pt-20">{children}</main>
           <Footer />
         </NextIntlClientProvider>
       </body>
