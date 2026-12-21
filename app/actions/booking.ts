@@ -1,6 +1,7 @@
 'use server';
 
 import { BookingFormData, BookingResult, validateBooking } from '@/lib/booking';
+import { storeBooking } from '@/lib/bookings.server';
 
 export async function submitBooking(
   data: BookingFormData,
@@ -50,6 +51,8 @@ export async function submitBooking(
       };
     }
   }
+
+  await storeBooking(data, result.reference!);
 
   return {
     success: true,

@@ -1,5 +1,6 @@
 import { Redis } from '@upstash/redis';
 import { NextResponse } from 'next/server';
+import { checkAdminAuth } from '@/lib/admin-auth';
 import {
   charterRate as fallbackCharterRate,
   fixedRoutes as fallbackFixedRoutes,
@@ -15,9 +16,10 @@ const redis =
       })
     : null;
 
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
+export async function GET(request: Request) {
+  const authError = checkAdminAuth(request);
+  if (authError) return authError;
 
-export async function GET() {
   if (!redis) {
     return NextResponse.json({
       fixedRoutes: fallbackFixedRoutes,
@@ -51,21 +53,8 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
-  const authHeader = request.headers.get('Authorization');
-
-  if (!ADMIN_PASSWORD) {
-    return NextResponse.json(
-      { success: false, message: 'Admin password not configured.' },
-      { status: 500 }
-    );
-  }
-
-  if (!authHeader || authHeader !== `Basic ${ADMIN_PASSWORD}`) {
-    return NextResponse.json(
-      { success: false, message: 'Unauthorized.' },
-      { status: 401 }
-    );
-  }
+  const authError = checkAdminAuth(request);
+  if (authError) return authError;
 
   if (!redis) {
     return NextResponse.json(

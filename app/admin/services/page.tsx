@@ -1,11 +1,11 @@
 import AdminServicesClient from '@/components/AdminServicesClient';
 import { getServices } from '@/lib/services.server';
 
-export async function generateMetadata() {
-  return {
-    title: 'Admin: Services | No Food for Lazy Man',
-  };
-}
+export const dynamic = 'force-dynamic';
+
+export const metadata = {
+  title: 'Admin: Services | No Food for Lazy Man',
+};
 
 export default async function AdminServicesPage() {
   const services = await getServices();
