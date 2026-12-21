@@ -6,6 +6,7 @@ import {
   validateBooking,
 } from '@/lib/booking';
 import { getLocaleMessages, getMessageSection } from '@/lib/messages';
+import { storeBooking } from '@/lib/bookings.server';
 
 export async function submitBooking(
   data: BookingFormData,
@@ -46,6 +47,8 @@ export async function submitBooking(
       };
     }
   }
+
+  await storeBooking(data, result.reference!);
 
   return {
     success: true,

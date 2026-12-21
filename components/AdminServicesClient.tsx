@@ -116,7 +116,7 @@ function LocalizedListEditor<T extends LocalizedListEntry>({
   createEmpty: () => T;
   onChange: (items: T[]) => void;
 }) {
-  const updateItem = (index: number, patch: Partial<T>) => {
+  const updateItem = (index: number, patch: Partial<LocalizedListEntry>) => {
     onChange(items.map((item, i) => (i === index ? { ...item, ...patch } : item)));
   };
 
@@ -132,7 +132,7 @@ function LocalizedListEditor<T extends LocalizedListEntry>({
     const current = items[index][fieldKey] as Record<Locale, string>;
     updateItem(index, {
       [fieldKey]: { ...current, [lang]: value },
-    } as Partial<T>);
+    } as Partial<LocalizedListEntry>);
   };
 
   const headerLabels = [

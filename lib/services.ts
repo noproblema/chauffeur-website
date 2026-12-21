@@ -110,3 +110,17 @@ export const charterRate = {
   currency: 'USD',
   minimumHours: 3,
 };
+
+export type ServicesData = {
+  fixedRoutes: FixedRoute[];
+  tours: Tour[];
+  shuttleRoutes: ShuttleRoute[];
+  charterRate: CharterRate;
+};
+
+export const staticServices: ServicesData = {
+  fixedRoutes,
+  tours,
+  shuttleRoutes,
+  charterRate,
+};

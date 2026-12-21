@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState } from 'react';
 import { useTranslations, useLocale } from 'next-intl';
 import { submitBooking } from '@/app/actions/booking';
@@ -7,7 +9,7 @@ import {
   passengerOptions,
   ServiceType,
 } from '@/lib/booking';
-import { staticServices, type ServicesData } from '@/lib/services.server';
+import { staticServices, type ServicesData } from '@/lib/services';
 import { routing } from '@/i18n/routing';
 
 type Locale = (typeof routing.locales)[number];
