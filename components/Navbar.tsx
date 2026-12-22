@@ -43,6 +43,7 @@ const Navbar: React.FC = () => {
               width={48}
               height={48}
               className="rounded-full"
+              style={{ width: 'auto', height: 'auto' }}
               priority
             />
             <span className="font-serif text-xl text-brand-green tracking-wide font-bold hidden sm:inline">

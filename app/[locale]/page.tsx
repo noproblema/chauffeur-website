@@ -50,6 +50,7 @@ export default async function Home() {
               alt={`${businessName} Transport`}
               fill
               className="object-contain drop-shadow-lg"
+              sizes="(max-width: 768px) 100vw, 50vw"
               priority
             />
           </div>
