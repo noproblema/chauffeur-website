@@ -34,13 +34,10 @@ export async function getBookings(): Promise<BookingRecord[]> {
     const items = await redis.lrange('bookings', 0, -1);
     return items
       .map((item) => {
-        try {
-          return JSON.parse(item) as BookingRecord;
-        } catch {
-          return null;
-        }
+        const record = typeof item === 'string' ? (JSON.parse(item) as BookingRecord) : (item as BookingRecord);
+        return record;
       })
-      .filter((item): item is BookingRecord => item !== null)
+      .filter((item): item is BookingRecord => item !== null && typeof item === 'object')
       .sort((a, b) => new Date(b.submittedAt).getTime() - new Date(a.submittedAt).getTime());
   } catch (error) {
     console.error('Failed to fetch bookings from Redis:', error);

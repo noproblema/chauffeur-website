@@ -5,16 +5,20 @@ import { Redis } from '@upstash/redis';
  * required environment variables are not configured, so callers can
  * fall back to static data instead of crashing.
  */
-let cached: Redis | null | undefined;
+let cached: Redis | null = null;
 
 export function getRedis(): Redis | null {
-  if (cached !== undefined) {
+  if (cached) {
     return cached;
   }
 
   const url = process.env.UPSTASH_REDIS_REST_URL;
   const token = process.env.UPSTASH_REDIS_REST_TOKEN;
 
-  cached = url && token ? new Redis({ url, token }) : null;
+  if (!url || !token) {
+    return null;
+  }
+
+  cached = new Redis({ url, token });
   return cached;
 }
