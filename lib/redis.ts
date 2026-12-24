@@ -19,6 +19,11 @@ export function getRedis(): Redis | null {
     return null;
   }
 
-  cached = new Redis({ url, token });
-  return cached;
+  try {
+    cached = new Redis({ url, token });
+    return cached;
+  } catch (error) {
+    console.error('Failed to create Upstash Redis client:', error);
+    return null;
+  }
 }
