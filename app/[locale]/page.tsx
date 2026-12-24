@@ -5,7 +5,7 @@ import BookingWidget from '@/components/BookingWidget';
 import ServiceCard from '@/components/ServiceCard';
 import { getServices } from '@/lib/services.server';
 import { businessName } from '@/lib/content';
-import { Map, Plane, Sun, Users } from 'lucide-react';
+import { Map, Plane, Clock, Users } from 'lucide-react';
 
 export default async function Home() {
   const services = await getServices();
@@ -23,9 +23,9 @@ export default async function Home() {
       href: '/services/tours',
     },
     {
-      key: 'safari',
-      icon: <Sun size={24} className="text-brand-green" />,
-      href: '/services/tours',
+      key: 'charter',
+      icon: <Clock size={24} className="text-brand-green" />,
+      href: '/services/hourly',
     },
     {
       key: 'shuttle',

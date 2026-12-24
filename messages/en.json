@@ -15,23 +15,23 @@
     "subtitle": "From the streets of Maputo to the beaches of Bazaruto. Experience premium transfers, bespoke safaris, and reliable tours."
   },
   "homeServices": {
-    "title": "Experiências Memoráveis",
+    "title": "Memorable Experiences",
     "subtitle": "Reliable transport from the Indian Ocean coast to the heart of Mozambique.",
     "airport": {
-      "title": "Airport Transfers",
-      "description": "Seamless pickups from Maputo and Inhambane airports."
+      "title": "Fixed Route Transfers",
+      "description": "Reliable point-to-point transfers across Mozambique, from airports to cities and resorts."
     },
     "tours": {
-      "title": "Reliable Tours",
-      "description": "Private guided tours to historical sites and natural wonders."
+      "title": "Tours",
+      "description": "Private guided tours from a few hours to multi-day trips, with set itineraries and pricing."
     },
-    "safari": {
-      "title": "Safari & Adventure",
-      "description": "Comfortable 4x4 transport for your bush and beach adventures."
+    "charter": {
+      "title": "Hourly Charter",
+      "description": "Dedicated car and driver by the hour, on your own schedule and route."
     },
     "shuttle": {
       "title": "Shuttle Services",
-      "description": "Reliable group logistics for corporate events, weddings, and large-scale conferences."
+      "description": "A reliable, fast, and comfortable alternative to public transport. Point-to-point with no stops in between."
     },
     "learnMore": "Learn More"
   },
@@ -147,31 +147,36 @@
     "title": "Our Services",
     "subtitle": "Reliable ground transportation tailored to your needs."
   },
-  "serviceDetail": {
-    "included": "What's Included",
+  "services": {
     "transfers": {
       "metadata": {
-        "title": "Airport Transfers | No Food for Lazy Man",
-        "description": "Seamless pickups from Maputo and Inhambane airports."
+        "title": "Fixed Route Transfers | No Food for Lazy Man",
+        "description": "Reliable point-to-point transfers across Mozambique, from airports to cities and resorts."
       },
-      "title": "Airport Transfers",
-      "description": "Start or end your journey with a stress-free airport transfer. Our professional drivers track your flight and greet you on arrival, ensuring a smooth ride to your destination."
+      "title": "Fixed Route Transfers",
+      "shortDescription": "Reliable point-to-point transfers across Mozambique, from airports to cities and resorts.",
+      "fullDescription": "Travel between airports, cities, and resorts with a fixed route and a clear price. Our professional drivers pick you up on time and take you straight to your destination.",
+      "features": ["Fixed pricing", "Airport & city pickups", "Punctual pickups", "Comfortable vehicles"]
     },
     "tours": {
       "metadata": {
-        "title": "Reliable Tours | No Food for Lazy Man",
-        "description": "Private guided tours to historical sites and natural wonders."
+        "title": "Tours | No Food for Lazy Man",
+        "description": "Private guided tours from a few hours to multi-day trips, with set itineraries and pricing."
       },
-      "title": "Reliable Tours",
-      "description": "Discover Mozambique with a knowledgeable local driver. From Maputo's vibrant streets to the pristine beaches of Bazaruto, we craft unforgettable tour experiences."
+      "title": "Tours",
+      "shortDescription": "Private guided tours from a few hours to multi-day trips, with set itineraries and pricing.",
+      "fullDescription": "Discover Mozambique with a knowledgeable local driver. From Maputo's vibrant streets to the pristine beaches of Bazaruto, we craft unforgettable tour experiences.",
+      "features": ["Custom itineraries", "Local insights", "Comfortable 4x4 transport", "Flexible scheduling"]
     },
     "shuttles": {
       "metadata": {
         "title": "Shuttle Services | No Food for Lazy Man",
-        "description": "Reliable group logistics for corporate events, weddings, and large-scale conferences."
+        "description": "A reliable, fast, and comfortable alternative to public transport. Point-to-point with no stops in between."
       },
       "title": "Shuttle Services",
-      "description": "Move groups of any size safely and on schedule. Our shuttle services are perfect for conferences, weddings, corporate events, and private celebrations."
+      "shortDescription": "A reliable, fast, and comfortable alternative to public transport. Point-to-point with no stops in between.",
+      "fullDescription": "Skip crowded public transport. Our shuttle service offers reliable, fast, and comfortable point-to-point transport with no stops in between, getting you straight to your destination.",
+      "features": ["Point-to-point service", "No intermediate stops", "Reliable scheduling", "Comfortable vehicles"]
     },
     "hourly": {
       "metadata": {
@@ -179,8 +184,13 @@
         "description": "A dedicated driver and vehicle at your disposal for as long as you need."
       },
       "title": "Hourly Charter",
-      "description": "Need a vehicle on standby? Our hourly charter service gives you a dedicated driver and vehicle for meetings, errands, or extended travel across the city and beyond."
+      "shortDescription": "A dedicated driver and vehicle at your disposal for as long as you need.",
+      "fullDescription": "Need a vehicle on standby? Our hourly charter service gives you a dedicated driver and vehicle for meetings, errands, or extended travel across the city and beyond.",
+      "features": ["Dedicated driver", "Flexible hours", "Multiple vehicle options", "City & out-of-town travel"]
     }
+  },
+  "serviceDetail": {
+    "included": "What's Included"
   },
   "about": {
     "metadata": {

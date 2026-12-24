@@ -18,20 +18,20 @@
     "title": "Experiências Memoráveis",
     "subtitle": "Transporte confiável da costa do Oceano Índico ao coração de Moçambique.",
     "airport": {
-      "title": "Transferências de Aeroporto",
-      "description": "Recolhas facilitadas nos aeroportos de Maputo e Inhambane."
+      "title": "Transferências de Rotas Fixas",
+      "description": "Transferências confiáveis de ponto a ponto por Moçambique, de aeroportos a cidades e resorts."
     },
     "tours": {
-      "title": "Passeios Confiáveis",
-      "description": "Passeios privativos guiados para locais históricos e maravilhas naturais."
+      "title": "Passeios",
+      "description": "Passeios privativos guiados de algumas horas a vários dias, com itinerários e preços definidos."
     },
-    "safari": {
-      "title": "Safari e Aventura",
-      "description": "Transporte confortável 4x4 para as suas aventuras no mato e na praia."
+    "charter": {
+      "title": "Charter por Hora",
+      "description": "Carro e motorista dedicados por hora, no seu próprio horário e rota."
     },
     "shuttle": {
       "title": "Serviços de Shuttle",
-      "description": "Logística confiável para eventos corporativos, casamentos e conferências de grande escala."
+      "description": "Uma alternativa ao transporte público, confiável, rápida e confortável. De ponto a ponto, sem paragens intermédias."
     },
     "learnMore": "Saber Mais"
   },
@@ -147,31 +147,36 @@
     "title": "Os Nossos Serviços",
     "subtitle": "Transporte terrestre confiável adaptado às suas necessidades."
   },
-  "serviceDetail": {
-    "included": "O Que Inclui",
+  "services": {
     "transfers": {
       "metadata": {
-        "title": "Transferências de Aeroporto | No Food for Lazy Man",
-        "description": "Recolhas facilitadas nos aeroportos de Maputo e Inhambane."
+        "title": "Transferências de Rotas Fixas | No Food for Lazy Man",
+        "description": "Transferências confiáveis de ponto a ponto por Moçambique, de aeroportos a cidades e resorts."
       },
-      "title": "Transferências de Aeroporto",
-      "description": "Comece ou termine a sua viagem com uma transferência de aeroporto sem stress. Os nossos motoristas profissionais acompanham o seu voo e recebem-no à chegada, garantindo uma viagem tranquila até ao seu destino."
+      "title": "Transferências de Rotas Fixas",
+      "shortDescription": "Transferências confiáveis de ponto a ponto por Moçambique, de aeroportos a cidades e resorts.",
+      "fullDescription": "Viaje entre aeroportos, cidades e resorts com uma rota fixa e um preço claro. Os nossos motoristas profissionais recolhem-no a horas e levam-no diretamente ao destino.",
+      "features": ["Preço fixo", "Recolhas em aeroportos e cidades", "Pontualidade", "Veículos confortáveis"]
     },
     "tours": {
       "metadata": {
-        "title": "Passeios Confiáveis | No Food for Lazy Man",
-        "description": "Passeios privativos guiados para locais históricos e maravilhas naturais."
+        "title": "Passeios | No Food for Lazy Man",
+        "description": "Passeios privativos guiados de algumas horas a vários dias, com itinerários e preços definidos."
       },
-      "title": "Passeios Confiáveis",
-      "description": "Descubra Moçambique com um motorista local experiente. Das ruas vibrantes de Maputo às praias imaculadas de Bazaruto, criamos experiências de passeio inesquecíveis."
+      "title": "Passeios",
+      "shortDescription": "Passeios privativos guiados de algumas horas a vários dias, com itinerários e preços definidos.",
+      "fullDescription": "Descubra Moçambique com um motorista local experiente. Das ruas vibrantes de Maputo às praias imaculadas de Bazaruto, criamos experiências de passeio inesquecíveis.",
+      "features": ["Itinerários personalizados", "Conhecimento local", "Transporte 4x4 confortável", "Horários flexíveis"]
     },
     "shuttles": {
       "metadata": {
         "title": "Serviços de Shuttle | No Food for Lazy Man",
-        "description": "Logística confiável para eventos corporativos, casamentos e conferências de grande escala."
+        "description": "Uma alternativa ao transporte público, confiável, rápida e confortável. De ponto a ponto, sem paragens intermédias."
       },
       "title": "Serviços de Shuttle",
-      "description": "Transporte grupos de qualquer tamanho de forma segura e pontual. Os nossos serviços de shuttle são perfeitos para conferências, casamentos, eventos corporativos e celebrações privadas."
+      "shortDescription": "Uma alternativa ao transporte público, confiável, rápida e confortável. De ponto a ponto, sem paragens intermédias.",
+      "fullDescription": "Evite o transporte público lotado. O nosso serviço de shuttle oferece transporte confiável, rápido e confortável de ponto a ponto, sem paragens intermédias, levando-o diretamente ao destino.",
+      "features": ["Serviço de ponto a ponto", "Sem paragens intermédias", "Pontualidade", "Veículos confortáveis"]
     },
     "hourly": {
       "metadata": {
@@ -179,8 +184,13 @@
         "description": "Um motorista e veículo dedicados à sua disposição pelo tempo que precisar."
       },
       "title": "Charter por Hora",
-      "description": "Precisa de um veículo disponível? O nosso serviço de charter por hora oferece-lhe um motorista e veículo dedicados para reuniões, recados ou viagens prolongadas pela cidade e arredores."
+      "shortDescription": "Um motorista e veículo dedicados à sua disposição pelo tempo que precisar.",
+      "fullDescription": "Precisa de um veículo disponível? O nosso serviço de charter por hora oferece-lhe um motorista e veículo dedicados para reuniões, recados ou viagens prolongadas pela cidade e arredores.",
+      "features": ["Motorista dedicado", "Horas flexíveis", "Várias opções de veículos", "Cidade e arredores"]
     }
+  },
+  "serviceDetail": {
+    "included": "O Que Inclui"
   },
   "about": {
     "metadata": {
